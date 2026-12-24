@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星海经纬 · Stellar Loom</title>
+<meta name="description" content="果壳里的提瓦特 · 旅人篇伏笔图鉴">
+
+<style>
+
+:root{
+  --bg:#05070f;
+  --bg2:#0a0f1e;
+  --ink:#e9edff;
+  --ink-soft:#a8b3d6;
+  --ink-faint:#6b779f;
+  --blue:#8aa4ff;
+  --violet:#c6a4ff;
+  --red:#ff6a86;
+  --gold:#f0c987;
+  --line:rgba(150,170,255,.14);
+  --glass:rgba(14,20,42,.72);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --t-fly:720ms;
+  --t-card:620ms;
+  --t-reveal:900ms;
+  --font:"Noto Sans SC","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+::selection{background:rgba(138,164,255,.35)}
+
+.topbar{
+  position:fixed;inset:0 0 auto 0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px clamp(16px,4vw,42px);
+  background:linear-gradient(180deg,rgba(5,7,15,.86),rgba(5,7,15,0));
+  pointer-events:none;
+}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand__cn{font-size:19px;font-weight:700;letter-spacing:.22em;white-space:nowrap}
+.brand__en{font-size:10px;letter-spacing:.32em;color:var(--ink-faint);text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;gap:8px;background:rgba(12,17,34,.6);border:1px solid var(--line);
+  padding:4px;border-radius:999px;backdrop-filter:blur(14px)}
+.nav a{
+  font-size:12px;letter-spacing:.1em;padding:8px 15px;border-radius:999px;
+  color:var(--ink-soft);transition:color .35s var(--ease-soft),background .35s var(--ease-soft),box-shadow .35s;
+  white-space:nowrap;
+}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:#fff;background:linear-gradient(120deg,rgba(138,164,255,.28),rgba(198,164,255,.18));
+  box-shadow:inset 0 0 0 1px rgba(180,200,255,.22),0 0 22px rgba(138,164,255,.14)}
+
+.masthead{text-align:center;padding:clamp(96px,14vh,150px) 20px 26px;position:relative;z-index:3}
+.masthead__kicker{font-size:10px;letter-spacing:.5em;color:var(--gold);opacity:.8;margin-bottom:16px}
+.masthead h1{
+  margin:0;font-size:clamp(30px,7vw,58px);font-weight:600;letter-spacing:.16em;
+  background:linear-gradient(100deg,#fff 10%,var(--blue) 48%,var(--violet) 78%,#fff 100%);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 9s linear infinite;
+}
+@keyframes shimmer{to{background-position:200% 0}}
+.masthead__sub{margin:14px auto 0;max-width:560px;font-size:12.5px;line-height:1.9;color:var(--ink-soft);letter-spacing:.05em}
+.masthead__meta{margin-top:18px;font-size:11px;letter-spacing:.2em;color:var(--ink-faint)}
+
+body.sky-page{height:100vh;overflow:hidden}
+.masthead{pointer-events:none}   
+body.sky-page .foot{position:fixed;left:0;right:0;bottom:0;z-index:3;
+  padding:12px 20px 14px;pointer-events:none;font-size:10px}
+body.sky-page .hint{bottom:96px}
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% 42%,rgba(44,58,120,.30),transparent 62%),
+    radial-gradient(70% 60% at 14% 86%,rgba(96,58,140,.20),transparent 70%),
+    radial-gradient(60% 55% at 88% 14%,rgba(38,86,140,.18),transparent 72%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,#04060d 100%);
+}
+#dust{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.weave{position:absolute;left:50%;top:50%;width:min(150vw,1200px);aspect-ratio:1;
+  transform:translate(-50%,-50%);opacity:.5;pointer-events:none;
+  animation:spin 180s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.weave svg{width:100%;height:100%;display:block}
+.weave ellipse,.weave circle,.weave line{fill:none;stroke:rgba(150,175,255,.10);stroke-width:1}
+.weave .gold{stroke:rgba(240,201,135,.18)}
+
+#stars{position:absolute;inset:0;z-index:2}
+.star{
+  position:absolute;left:0;top:0;width:var(--s,14px);height:var(--s,14px);
+  margin:calc(var(--s,14px)/-2) 0 0 calc(var(--s,14px)/-2);
+  border-radius:50%;padding:0;
+  transform:translate3d(var(--px),var(--py),0) scale(1);
+  transition:opacity .5s var(--ease-soft),filter .5s var(--ease-soft);
+  will-change:transform,opacity;
+}
+.star::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#fff,var(--c) 42%,transparent 76%);
+  box-shadow:0 0 12px 2px var(--c),0 0 34px 6px color-mix(in srgb,var(--c) 45%,transparent);
+  animation:twinkle var(--tw,4s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.62;transform:scale(.86)}to{opacity:1;transform:scale(1.12)}}
+.star::after{
+  content:"";position:absolute;left:50%;top:50%;width:340%;height:340%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
+  opacity:0;transition:opacity .45s var(--ease-soft),transform .45s var(--ease);
+}
+.star:hover::after,.star:focus-visible::after{opacity:.85;transform:translate(-50%,-50%) scale(1.14)}
+.star:focus-visible{outline:none}
+.star__label{
+  position:absolute;left:50%;top:calc(100% + 9px);transform:translate(-50%,6px);
+  font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);white-space:nowrap;
+  opacity:0;transition:opacity .4s var(--ease-soft),transform .4s var(--ease);
+  text-shadow:0 2px 12px #000;pointer-events:none;
+}
+.star:hover .star__label,.star:focus-visible .star__label{opacity:1;transform:translate(-50%,0)}
+.star[data-size="lg"]{--s:20px;--tw:3.4s}
+.star[data-size="md"]{--s:14px;--tw:4.6s}
+.star[data-size="sm"]{--s:9px;--tw:6s}
+.star[data-tone="blue"]{--c:var(--blue)}
+.star[data-tone="violet"]{--c:var(--violet)}
+.star[data-tone="red"]{--c:var(--red)}
+.star[data-tone="gold"]{--c:var(--gold)}
+.star.is-lg::before{box-shadow:0 0 18px 4px var(--c),0 0 60px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.star.is-dim{opacity:.16;filter:blur(1px)}
+.star.is-active{opacity:0}
+
+.hint{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:5;
+  font-size:11px;letter-spacing:.32em;color:var(--ink-faint);
+  animation:breathe 3.4s ease-in-out infinite;pointer-events:none;text-align:center}
+@keyframes breathe{50%{opacity:.42}}
+
+.veil{position:fixed;inset:0;z-index:20;opacity:0;pointer-events:none;
+  background:radial-gradient(60% 60% at 50% 50%,rgba(5,7,15,.36),rgba(3,5,12,.88));
+  backdrop-filter:blur(0px);transition:opacity var(--t-fly) var(--ease-soft),backdrop-filter var(--t-fly) var(--ease-soft)}
+.veil.on{opacity:1;pointer-events:auto;backdrop-filter:blur(7px)}
+
+.flyer{position:fixed;left:0;top:0;z-index:30;width:22px;height:22px;margin:-11px 0 0 -11px;
+  border-radius:50%;pointer-events:none;will-change:transform,opacity;
+  background:radial-gradient(circle at 35% 32%,#fff,var(--c) 45%,transparent 78%);
+  box-shadow:0 0 22px 6px var(--c),0 0 70px 20px color-mix(in srgb,var(--c) 40%,transparent)}
+.flyer::after{content:"";position:absolute;left:50%;top:50%;width:400%;height:400%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);animation:ripple 1.5s var(--ease-soft) infinite}
+@keyframes ripple{from{opacity:.7;transform:translate(-50%,-50%) scale(.5)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+
+.card{
+  position:fixed;left:50%;top:50%;z-index:31;
+  width:min(92vw,560px);max-height:min(78vh,720px);overflow-y:auto;overscroll-behavior:contain;
+  transform:translate(-50%,-50%) scale(.82);opacity:0;pointer-events:none;
+  border-radius:22px;border:1px solid rgba(170,190,255,.2);
+  background:linear-gradient(155deg,rgba(20,27,54,.94),rgba(9,13,28,.96));
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 90px color-mix(in srgb,var(--cc,var(--blue)) 16%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(22px);
+  transition:transform var(--t-card) var(--ease),opacity calc(var(--t-card)*.7) var(--ease-soft);
+  will-change:transform,opacity;
+}
+.card.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.card::-webkit-scrollbar{width:5px}
+.card::-webkit-scrollbar-thumb{background:rgba(150,170,255,.28);border-radius:9px}
+.card__glow{position:absolute;left:50%;top:0;width:220px;height:220px;transform:translate(-50%,-60%);
+  background:radial-gradient(circle,var(--cc,var(--blue)),transparent 68%);opacity:.16;pointer-events:none}
+.card__in{position:relative;padding:30px clamp(22px,5vw,38px) 32px}
+.card__close{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);color:var(--ink-soft);font-size:17px;line-height:1;
+  display:grid;place-items:center;transition:.3s var(--ease-soft)}
+.card__close:hover{color:#fff;border-color:rgba(200,215,255,.5);transform:rotate(90deg)}
+.card__top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font-size:10px;letter-spacing:.16em;padding:5px 11px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--cc,var(--blue)) 45%,transparent);
+  color:var(--cc,var(--blue));background:color-mix(in srgb,var(--cc,var(--blue)) 10%,transparent)}
+.chip--ghost{color:var(--ink-faint);border-color:var(--line);background:transparent}
+.card h2{margin:0 0 6px;font-size:clamp(20px,4.6vw,27px);font-weight:600;letter-spacing:.04em;line-height:1.45}
+.card__tag{font-size:11.5px;color:var(--ink-soft);letter-spacing:.12em;margin-bottom:20px}
+.card__quote{
+  position:relative;margin:0 0 20px;padding:16px 18px 16px 22px;border-radius:12px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--cc,var(--blue)) 11%,transparent),transparent);
+  border-left:2px solid var(--cc,var(--blue));
+  font-size:13.5px;line-height:2;color:#e5ebff;letter-spacing:.03em;
+}
+.card__detail{font-size:13px;line-height:2.05;color:var(--ink-soft);white-space:pre-line;letter-spacing:.02em}
+.card__foot{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:10px}
+.card__row{display:flex;gap:10px;font-size:11.5px;line-height:1.8}
+.card__row b{flex:none;color:var(--ink-faint);font-weight:400;letter-spacing:.14em;width:52px}
+.card__row span{color:var(--ink-soft)}
+
+.card.on .stagger>*{animation:rise .62s var(--ease) backwards}
+.card.on .stagger>*:nth-child(1){animation-delay:.10s}
+.card.on .stagger>*:nth-child(2){animation-delay:.16s}
+.card.on .stagger>*:nth-child(3){animation-delay:.22s}
+.card.on .stagger>*:nth-child(4){animation-delay:.28s}
+.card.on .stagger>*:nth-child(5){animation-delay:.34s}
+.card.on .stagger>*:nth-child(6){animation-delay:.40s}
+.card.on .stagger>*:nth-child(7){animation-delay:.46s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.loom-body{position:relative;min-height:100vh;background:
+  radial-gradient(90% 55% at 50% 0%,rgba(240,201,135,.09),transparent 65%),
+  linear-gradient(180deg,#070a14,#05070f 60%,#080a13)}
+
+.archives{position:absolute;left:0;right:0;top:0;height:340px;pointer-events:none;overflow:hidden;z-index:2}
+.archives i{position:absolute;top:-24px;width:3px;height:3px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 10px 2px var(--gold);opacity:0;
+  animation:fall 2.6s var(--ease-soft) forwards}
+@keyframes fall{
+  0%{opacity:0;transform:translate(0,-30px) scale(.4)}
+  18%{opacity:.9}
+  100%{opacity:0;transform:translate(var(--dx,0),330px) scale(1.1)}
+}
+
+.thread{position:absolute;left:clamp(26px,7vw,120px);top:0;bottom:0;width:2px;z-index:0;
+  background:linear-gradient(180deg,transparent,rgba(240,201,135,.16) 8%,rgba(240,201,135,.28) 50%,rgba(240,201,135,.12) 92%,transparent)}
+.thread__draw{position:absolute;inset:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),rgba(240,201,135,.35));
+  box-shadow:0 0 14px rgba(240,201,135,.55);transform-origin:top;
+  transform:scaleY(var(--p,0));transition:transform .18s linear}
+.wrap{position:relative;z-index:3;max-width:920px;margin:0 auto;padding:0 clamp(20px,5vw,40px) 120px}
+
+.controls{position:sticky;top:70px;z-index:12;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  padding:12px;margin:0 0 34px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(10,14,28,.78);backdrop-filter:blur(18px);
+  box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.search{flex:1 1 180px;min-width:140px;padding:9px 14px;border-radius:9px;
+  border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink);
+  font-size:12.5px;outline:none;transition:border-color .3s}
+.search:focus{border-color:rgba(240,201,135,.55)}
+.search::placeholder{color:var(--ink-faint)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-size:10.5px;letter-spacing:.08em;padding:7px 11px;border-radius:999px;
+  border:1px solid var(--line);color:var(--ink-faint);transition:.3s var(--ease-soft)}
+.chips button:hover{color:var(--ink);border-color:rgba(240,201,135,.4)}
+.chips button.on{color:#1a1408;background:var(--gold);border-color:var(--gold);font-weight:600}
+.count{font-size:10.5px;color:var(--ink-faint);letter-spacing:.12em;white-space:nowrap}
+
+.group{margin:0 0 46px;opacity:0;transform:translateY(26px);
+  transition:opacity var(--t-reveal) var(--ease),transform var(--t-reveal) var(--ease)}
+.group.in{opacity:1;transform:none}
+.group__head{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.group__dot{width:9px;height:9px;flex:none;transform:rotate(45deg);
+  background:var(--gold);box-shadow:0 0 14px rgba(240,201,135,.75)}
+.group__name{font-size:13px;letter-spacing:.22em;color:var(--gold);white-space:nowrap}
+.group__rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(240,201,135,.35),transparent)}
+.group__num{font-size:10.5px;color:var(--ink-faint);letter-spacing:.1em}
+
+.knot{position:relative;margin:0 0 10px;padding-left:clamp(14px,3vw,26px);
+  border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(100deg,rgba(18,24,46,.6),rgba(10,14,28,.42));
+  overflow:hidden;transition:border-color .45s var(--ease-soft),background .45s var(--ease-soft),transform .45s var(--ease)}
+.knot:hover{border-color:rgba(240,201,135,.34);transform:translateX(3px)}
+.knot.open{border-color:rgba(240,201,135,.5);
+  background:linear-gradient(100deg,rgba(28,34,62,.82),rgba(12,16,32,.62));
+  box-shadow:0 14px 44px rgba(0,0,0,.35)}
+.knot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:0;
+  transition:opacity .45s var(--ease-soft)}
+.knot.open::before{opacity:1}
+.knot__btn{width:100%;display:flex;align-items:center;gap:13px;padding:15px 16px;text-align:left}
+.knot__gem{width:8px;height:8px;flex:none;transform:rotate(45deg);
+  border:1px solid var(--gold);background:transparent;
+  transition:transform .55s var(--ease),background .4s,box-shadow .4s}
+.knot.open .knot__gem{transform:rotate(225deg) scale(1.25);background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.knot__id{font-size:10px;letter-spacing:.12em;color:var(--ink-faint);flex:none;width:30px}
+.knot__title{flex:1;font-size:13.5px;letter-spacing:.03em;line-height:1.5}
+.knot__tag{font-size:10px;color:var(--gold);opacity:.75;letter-spacing:.08em;white-space:nowrap}
+.knot__lv{font-size:9.5px;color:var(--ink-faint);border:1px solid var(--line);
+  padding:3px 7px;border-radius:5px;white-space:nowrap}
+.knot__arw{flex:none;color:var(--ink-faint);font-size:11px;transition:transform .5s var(--ease)}
+.knot.open .knot__arw{transform:rotate(180deg)}
+
+.knot__wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .58s var(--ease)}
+.knot.open .knot__wrap{grid-template-rows:1fr}
+.knot__clip{overflow:hidden;min-height:0}
+.knot__body{padding:2px 16px 20px 57px;
+  opacity:0;transform:translateY(-8px);transition:opacity .45s var(--ease-soft) .08s,transform .5s var(--ease) .08s}
+.knot.open .knot__body{opacity:1;transform:none}
+.knot__quote{margin:0 0 14px;padding:12px 15px;border-left:2px solid rgba(240,201,135,.7);
+  background:rgba(240,201,135,.055);border-radius:0 9px 9px 0;
+  font-size:12.5px;line-height:1.95;color:#f2e6cd;letter-spacing:.03em}
+.knot__detail{font-size:12.5px;line-height:2;color:var(--ink-soft);white-space:pre-line}
+.knot__meta{margin-top:14px;font-size:10px;color:var(--ink-faint);letter-spacing:.12em}
+.knot.hide{display:none}
+.empty{text-align:center;padding:60px 20px;color:var(--ink-faint);font-size:12.5px;letter-spacing:.12em}
+
+.foot{text-align:center;padding:26px 20px 40px;font-size:10.5px;line-height:2;
+  color:var(--ink-faint);letter-spacing:.12em;position:relative;z-index:3}
+.foot b{color:var(--gold);font-weight:400}
+
+@media (max-width:600px){
+  .topbar{padding:14px 14px}
+  .brand__en{display:none}
+  .nav a{padding:7px 11px;font-size:11px}
+  .masthead{padding-top:104px}
+  .thread{left:20px}
+  .controls{top:62px;gap:8px;padding:10px}
+  .knot__btn{padding:13px 12px;gap:9px}
+  .knot__tag,.knot__lv{display:none}
+  .knot__body{padding-left:30px}
+  .star__label{display:none}
+  .card__in{padding:26px 20px 28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+}
+
+html,body{height:100%;overflow:hidden}
+body{position:relative;background:#04060e}
+.view{position:fixed;inset:0;z-index:1;visibility:hidden;opacity:0;pointer-events:none;
+  transform:translateY(16px) scale(.992);
+  transition:opacity .6s var(--ease-soft),transform .75s var(--ease),visibility .6s}
+.view.active{visibility:visible;opacity:1;pointer-events:auto;transform:none;z-index:2}
+.topbar{z-index:60}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;
+  pointer-events:none}   
+
+#view-stars{overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+
+#meteors{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+#view-stars .sky{background:
+  radial-gradient(120% 90% at 50% 45%,rgba(40,54,112,.34),transparent 64%),
+  radial-gradient(70% 60% at 12% 88%,rgba(92,54,138,.20),transparent 70%),
+  radial-gradient(60% 55% at 90% 12%,rgba(34,80,138,.18),transparent 72%),
+  linear-gradient(180deg,#04060e,#080d1c 55%,#03050c);
+  z-index:0}
+#view-stars .weave,#dust{display:none}   
+
+.star{width:46px;height:46px;margin:-23px 0 0 -23px;
+  background:none;box-shadow:none;transform:translate3d(var(--px),var(--py),0);
+  pointer-events:none;   
+  transition:opacity .4s var(--ease-soft);will-change:transform}
+.star:focus-visible{pointer-events:auto}
+.star::before,.star::after{display:none}
+.star__label{top:calc(100% + 2px);font-size:11px}
+.star.is-active{opacity:0}
+.star.is-dim{opacity:.28;filter:none}
+
+.card__close{z-index:5;touch-action:manipulation;cursor:pointer}
+.card{overflow:visible;max-height:none}            
+.card__in{max-height:min(78vh,720px);overflow-y:auto;overscroll-behavior:contain}
+#view-stars .foot{position:fixed;left:0;right:0;bottom:0;z-index:3;
+  padding:12px 20px 14px;pointer-events:none;font-size:10px}
+#view-stars .hint{bottom:96px}
+
+.drag-tip{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:5;
+  font-size:10px;letter-spacing:.24em;color:var(--ink-faint);pointer-events:none;opacity:.7}
+
+#view-woven{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.loom-inner{position:relative;min-height:100%}
+#view-woven .thread,#view-woven .archives{position:absolute}
+#view-woven .controls{top:70px}
+@media(max-width:600px){
+  #view-woven .controls{top:62px}
+  #view-stars .hint{bottom:88px}
+  .star__label{display:none}
+  .drag-tip{bottom:62px}
+}
+
+.topbar{background:rgba(6,9,20,.90);backdrop-filter:blur(14px)}
+#view-wish{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.g-wrap{max-width:920px;margin:0 auto;padding:0 clamp(16px,4vw,36px) 110px;position:relative}
+.g-panel{position:relative;border:1px solid rgba(240,201,135,.16);border-radius:20px;
+  background:linear-gradient(150deg,rgba(22,30,56,.86),rgba(10,15,32,.90));
+  box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(12px);overflow:hidden}
+.g-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,201,135,.65),transparent)}
+.g-sec{display:flex;align-items:center;gap:10px;margin:34px 0 16px;font-size:14px;
+  letter-spacing:.18em;color:var(--ink-soft)}
+.g-sec::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--gold);
+  box-shadow:0 0 12px rgba(240,201,135,.6)}
+.g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g-field{display:flex;flex-direction:column;gap:8px}
+.g-field label{font-size:12px;letter-spacing:.12em;color:var(--ink-faint)}
+.g-input{width:100%;box-sizing:border-box;background:rgba(8,12,26,.72);
+  border:1px solid rgba(160,180,230,.18);border-radius:12px;color:#eef2ff;
+  padding:14px 16px;font-size:16px;outline:none;transition:border-color .3s,box-shadow .3s;
+  font-family:inherit;-webkit-appearance:none}
+.g-input:focus{border-color:rgba(240,201,135,.65);box-shadow:0 0 0 3px rgba(240,201,135,.10)}
+.g-input::placeholder{color:rgba(190,202,235,.30)}
+.g-btn{position:relative;display:block;width:100%;margin-top:22px;padding:17px;
+  border:1px solid rgba(240,201,135,.5);border-radius:14px;cursor:pointer;overflow:hidden;
+  background:linear-gradient(100deg,#c9a566,#f0c987 45%,#c9a566);
+  color:#231a0c;font-size:17px;letter-spacing:.42em;font-weight:700;font-family:inherit;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.g-btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(240,201,135,.26)}
+.g-btn:active{transform:translateY(0) scale(.995)}
+.g-btn::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:-50%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-22deg);transition:left .8s var(--ease)}
+.g-btn:hover::after{left:130%}
+.g-summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.g-pill{font-size:11px;letter-spacing:.08em;color:var(--ink-faint);
+  border:1px solid rgba(160,180,230,.16);border-radius:999px;padding:7px 13px}
+.g-pill b{color:var(--gold);font-weight:600}
+.g-result{margin-top:30px;padding:34px clamp(20px,4vw,40px) 38px;opacity:0;
+  transform:translateY(24px) scale(.985);pointer-events:none;
+  transition:opacity .7s var(--ease-soft),transform .8s var(--ease)}
+.g-result.show{opacity:1;transform:none;pointer-events:auto}
+.g-lead{text-align:center;font-size:13px;letter-spacing:.16em;color:var(--ink-faint)}
+.g-num{text-align:center;font-size:clamp(64px,17vw,118px);line-height:1.12;
+  font-weight:700;color:var(--gold);letter-spacing:-.02em;
+  text-shadow:0 0 44px rgba(240,201,135,.34);font-variant-numeric:tabular-nums}
+.g-num small{font-size:.36em;margin-left:4px;opacity:.8}
+.g-verdict{text-align:center;font-size:15px;color:var(--ink);letter-spacing:.06em;margin-top:6px}
+.g-verdict b{color:var(--gold);font-weight:600}
+.g-divider{height:1px;margin:28px 0 22px;
+  background:linear-gradient(90deg,transparent,rgba(240,201,135,.32),transparent)}
+.g-bars{display:flex;flex-direction:column;gap:14px}
+.g-row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.g-row__label{font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:9px}
+.g-row__dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 10px rgba(240,201,135,.7);flex:none}
+.g-row__pct{font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
+.g-track{grid-column:1/-1;height:5px;border-radius:99px;background:rgba(160,180,230,.10);overflow:hidden}
+.g-fill{height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,rgba(138,164,255,.7),var(--gold));
+  transition:width 1.15s var(--ease)}
+.g-curve{margin-top:8px;width:100%;height:170px;display:block;overflow:visible}
+.g-curve path{fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+  transition:stroke-dashoffset 1.7s var(--ease)}
+.g-result.show .g-curve path{stroke-dashoffset:0}
+.g-legend{display:flex;gap:20px;justify-content:center;font-size:11px;
+  color:var(--ink-faint);letter-spacing:.1em;margin-top:6px}
+.g-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:7px;border-radius:2px}
+.g-note{text-align:center;font-size:11px;color:var(--ink-faint);
+  letter-spacing:.08em;margin-top:24px;line-height:1.9}
+@media(max-width:600px){
+  .g-grid{grid-template-columns:1fr}
+  .g-sec{margin:26px 0 13px}
+  .g-result{margin-top:22px;padding:26px 18px 30px}
+  .g-num{font-size:clamp(58px,20vw,92px)}
+  .g-btn{letter-spacing:.3em;font-size:16px}
+  .g-curve{height:140px}
+}
+
+</style>
+</head>
+<body class="loom-body">
+
+<header class="topbar">
+  <div class="brand"><span class="brand__cn">星海经纬</span><span class="brand__en">Stellar Loom</span></div>
+  <nav class="nav" id="nav">
+    <button data-go="stars" class="on">未织之星</button>
+    <button data-go="woven">已成之纬</button>
+    <button data-go="wish">星轨推演</button>
+  </nav>
+</header>
+
+<section class="view active" id="view-stars">
+  
+  <canvas id="gl" aria-hidden="true"></canvas>
+  
+  <canvas id="meteors" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true">
+    <canvas id="dust"></canvas>
+    <div id="stars"></div>
+  </div>
+  <div class="masthead">
+    <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+    <h1>未织之星</h1>
+    <p class="masthead__sub">尚未发生的命运，与被丢弃的可能性。<br>点一颗星，让它落到你眼前。</p>
+    <div class="masthead__meta">20 颗未择之星 · 逐字核验于 7.3 之后</div>
+  </div>
+  <div class="hint">✦ 点 一 颗 未 择 之 星 ✦</div>
+  <div class="drag-tip">拖 动 可 转 动 星 海</div>
+  <div class="veil"></div>
+  
+  <article class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="c-title">
+    <div class="card__glow"></div>
+    <button class="card__close" id="c-close" aria-label="关闭">×</button>
+    <div class="card__in stagger">
+      <div class="card__top" id="c-top"></div>
+      <h2 id="c-title"></h2>
+      <div class="card__tag" id="c-tag"></div>
+      <div class="card__quote" id="c-quote"></div>
+      <div class="card__detail" id="c-detail"></div>
+      <div class="card__foot">
+        <div class="card__row"><b>效力</b><span id="c-level"></span></div>
+        <div class="card__row" id="c-watchrow"><b>判据</b><span id="c-watch"></span></div>
+      </div>
+    </div>
+  </article>
+  <footer class="foot">星海经纬 · Stellar Loom<br><b>未择之星</b>，终将为你而开</footer>
+</section>
+
+<section class="view" id="view-woven">
+  <div class="loom-inner">
+    <div class="archives" aria-hidden="true"></div>
+    <div class="thread" aria-hidden="true"><div class="thread__draw"></div></div>
+    <div class="wrap">
+      <div class="masthead">
+        <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+        <h1>已成之纬</h1>
+        <p class="masthead__sub">已经落定的，不再飘在天上。<br>它们被织进这条经线，成一个个线结。</p>
+        <div class="masthead__meta">46 结 · 七链分组 · 逐条标出处与效力</div>
+      </div>
+      <div class="controls">
+        <input class="search" id="search" type="search" placeholder="搜编号、标题或引文…" autocomplete="off">
+        <div class="chips" id="chips"></div>
+        <span class="count" id="count"></span>
+      </div>
+      
+      <main id="loom"></main>
+      <div class="empty" style="display:none">这条经线上，暂时没有匹配的线结。</div>
+      <footer class="foot">星海经纬 · Stellar Loom<br><b>这一次</b>的世界，才是最重要的</footer>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-wish">
+  <div class="g-wrap">
+    <div class="masthead">
+      <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+      <h1>星轨推演</h1>
+      <p class="masthead__sub">把原石与抽数，交给命运的织机。<br>先角色后武器，算一算这一程能不能如愿。</p>
+      <div class="masthead__meta">160 原石 = 1 抽 · 角色 90 封顶 · 武器 80 封顶</div>
+    </div>
+    <div class="g-panel g-form" style="padding:26px clamp(18px,3.4vw,34px) 30px">
+      <div class="g-sec">已 有 资 源</div>
+      <div class="g-grid">
+        <div class="g-field">
+          <label for="g-pulls">已有抽数（纠缠之缘）</label>
+          <input class="g-input" id="g-pulls" type="number" min="0" max="5000" step="1" value="0" inputmode="numeric">
+        </div>
+        <div class="g-field">
+          <label for="g-prim">已有原石</label>
+          <input class="g-input" id="g-prim" type="number" min="0" max="1000000" step="160" value="0" inputmode="numeric">
+        </div>
+      </div>
+      <div class="g-sec">抽 取 目 标</div>
+      <div class="g-grid">
+        <div class="g-field">
+          <label for="g-char">想要几个 UP 五星角色</label>
+          <input class="g-input" id="g-char" type="number" min="0" max="7" step="1" value="1" inputmode="numeric">
+        </div>
+        <div class="g-field">
+          <label for="g-weap">想要几把定轨五星武器</label>
+          <input class="g-input" id="g-weap" type="number" min="0" max="7" step="1" value="0" inputmode="numeric">
+        </div>
+      </div>
+      <button class="g-btn" id="g-go">计 算 概 率</button>
+      <div class="g-summary" id="g-summary"></div>
+    </div>
+    <div class="g-panel g-result" id="g-result">
+      <div class="g-lead">经 计 算 · 你 的 抽 取 计 划 成 功 率 为</div>
+      <div class="g-num" id="g-num">0<small>%</small></div>
+      <div class="g-verdict" id="g-verdict"></div>
+      <div class="g-divider"></div>
+      <div class="g-sec" style="margin-top:0">结 果 分 布</div>
+      <div class="g-bars" id="g-bars"></div>
+      <div class="g-divider"></div>
+      <div class="g-sec" style="margin-top:0">逐 抽 出 金 曲 线</div>
+      <svg class="g-curve" id="g-curve" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="169" x2="600" y2="169" stroke="rgba(160,180,230,.16)" stroke-width="1"></line>
+        <line x1="0" y1="85" x2="600" y2="85" stroke="rgba(160,180,230,.08)" stroke-width="1" stroke-dasharray="4 6"></line>
+        <path id="g-path-c" stroke="#8aa4ff" stroke-width="2.4"></path>
+        <path id="g-path-w" stroke="#f0c987" stroke-width="2.4"></path>
+      </svg>
+      <div class="g-legend"><span><i style="background:#8aa4ff"></i>角色池 90 抽</span><span><i style="background:#f0c987"></i>武器池 80 抽</span></div>
+      <div class="g-note">按「先角色、后武器」顺序推演 · 精确概率由逐抽状态分布计算<br>结果分布为 2 万次模拟的近似值 · 保底与命定值从零计起</div>
+    </div>
+    <footer class="foot">星海经纬 · Stellar Loom<br><b>愿</b>你的星轨，落在想要的那颗星上</footer>
+  </div>
+</section>
+
+<script>
+
+const STARS = [
+  {
+    id: 'O01', x: 50, y: 43, size: 'lg', tone: 'red', group: '核心悬念',
+    title: '天理身上关于双子的秘密', tag: '熟悉感 · 终局答案',
+    quote: '我猜测，这个世界的创造者藏着某个秘密——我说的就是天理。而我一定要查清真相。',
+    detail: '7.3 换题后真正的核心悬念。血亲在提瓦特花海想起星间约定，此后旅途常有「难以言说的熟悉感」；旅行者问「这个秘密和我们有关？」时，回答是沉默。\n维瑟弗尼尔劝阻，血亲答「随他去预言毁灭吧。我选择创造」，并把新世界当作「追寻答案的又一张底牌」。',
+    level: '①游戏内逐字', watch: '「熟悉感」第一次被游戏内文本正面解释的那一版，会同时定下反主身份、天理的秘密、哪个世界会毁灭。'
+  },
+  {
+    id: 'O02', x: 37, y: 29, size: 'lg', tone: 'violet', group: '身份组',
+    title: '反主到底是谁', tag: '变作另一个人',
+    quote: '你分不清自己是谁，也不知道该如何面对我。所以你才一直和我保持距离，对不对？',
+    detail: '《珍珠之歌》「被欺骗，忘记了自己的高贵」；档案「错记了『故乡』，竭尽全力去挽留」；7.0「已不是你的血亲…变作另一个人」；7.3「不会是什么替身之类的把戏吧」。\n候选：替身／残魂重塑／被深渊改掉的同一个他／《白之公主与六侏儒》被分食后只剩残躯的王子。官方未盖章「复制体」。',
+    level: '①质疑，未答', watch: '因 7.0 已立「重新爱上他，无论多少遍」，走向偏「查是什么、谁动的手」，不是决裂。'
+  },
+  {
+    id: 'O03', x: 64, y: 26, size: 'md', tone: 'violet', group: '身份组',
+    title: '「人之子」的所指', tag: '档案承认是伏笔',
+    quote: '特此澄清：此处的「人之子」还真是伏笔。它在此处并不指旅行者。「僭越」又为何事呢？',
+    detail: '纪念站档案（编剧/中原）承认是伏笔、排除旅行者、留问不答。梅兰塔定义「众生之统领所造之始祖、始祖之后代，皆属人子…但，你不是」。\n社区分歧：反主（被降格成本地户口）／坎瑞亚人召唤降临者／三降／救世者特指。',
+    level: '②官方档案', watch: '无定论。'
+  },
+  {
+    id: 'O04', x: 27, y: 47, size: 'lg', tone: 'blue', group: '身份组',
+    title: '派蒙的第二层身份', tag: '观测者 / 奥丁结',
+    quote: '中间的圆点代表眼睛，带有一些观测者的意思。',
+    detail: '第一层已解（7.0：天空岛造物、丑角五百年前借坎瑞亚技术从天空岛「拉」下来、无力量无权能）。未解的是本质与天理/理之冠的关系。\n档案另给：本想用象征三个世界互具的奥丁结（Valknut）、北欧九世界互具「其实是个很背脊发凉的事情」，因三角形「有点太侵略性」改掉；翅膀斗篷做成有视差感的星空；「确实在悄咪咪长大」。',
+    level: '②③', watch: '身高变化＝档案确认事实；「是伏笔」＝社区解读，两回事。'
+  },
+  {
+    id: 'O05', x: 73, y: 45, size: 'sm', tone: 'blue', group: '身份组',
+    title: '阿斯莫代三笔账的代价', tag: '效忠诅咒',
+    quote: '她爱那位新的主人胜过爱自己。',
+    detail: '效忠诅咒、切断天空岛联系、窃取部分空之权能、借伊斯塔露时间权能——7.3 只写「付出很大的代价」，具体账未结；跳反动机也未展开。',
+    level: '②③', watch: ''
+  },
+  {
+    id: 'O06', x: 57, y: 17, size: 'sm', tone: 'gold', group: '身份组',
+    title: '伊斯塔露动机的边界', tag: '时之执政',
+    quote: '居然会是五百年后的我所做的事促成了这一切…是在讽刺我吗，伊斯塔露。',
+    detail: '「无她介入则双子相遇不成立」、为新生世界灌注漫长历史已实锤；为什么这么干未答。',
+    level: '①②', watch: ''
+  },
+  {
+    id: 'O07', x: 50, y: 62, size: 'lg', tone: 'gold', group: '世界组',
+    title: '七卷的结构', tag: '两种读法并存',
+    quote: '实际上一共完成了七卷被封印的「经纬图」…大概深渊教团只知道怎么开，不知道怎么停吧。',
+    detail: '读法 A：七卷＝一个新世界的七块拼图／七个国度（过场「七个国度汇聚成一颗星球，中心一根金色时针」支持，但仅单一攻略转述，且「8.0 的新坎瑞亚」是作者标注）。\n读法 B：七卷＝七份独立封印的经纬图／命运分支（档案逐字＋社区主流）。\n档案只说「涉及后面新篇章的底层设定」「再多的……就请期待吧」，没有说七卷组成一颗星球。',
+    level: '②档案＋③单一转述', watch: '游戏内是否首次出现「七卷」字样。'
+  },
+  {
+    id: 'O08', x: 33, y: 71, size: 'lg', tone: 'violet', group: '世界组',
+    title: '「重新纺织所有的命运」的机制', tag: '《足迹》立项，未兑现',
+    quote: '然后，就去重新纺织所有的命运吧。',
+    detail: '织机目前织出的是地脉／经纬图，不是「所有命运」。结合 6.4「深渊＝不会发生的命运的恨意」、神圣规划「锚定唯一命运」、白沙皇「时间是环形的…深渊也在时间尽头锚定了我们」，最自洽的机制是让「被选中」与「未被选中」的命运都进入地脉、从源头不再产生新的恨意。属中高推演，非实锤。',
+    level: '①立项', watch: '尾声·终竟的花海实装。'
+  },
+  {
+    id: 'O09', x: 68, y: 69, size: 'md', tone: 'red', group: '世界组',
+    title: '「一个世界的毁灭」落在哪', tag: '维瑟弗尼尔的预言',
+    quote: '不要去追寻那个问题的答案。追寻它，只会招致一个世界的毁灭。',
+    detail: '候选：七卷中的一卷／旧「唯一命运」秩序的终结／提瓦特受重创。不押物理炸掉提瓦特（官方已承诺保留文明并长线运营）。血亲答「随他去预言毁灭吧。我选择创造」。',
+    level: '①预言，未兑现', watch: ''
+  },
+  {
+    id: 'O10', x: 82, y: 59, size: 'md', tone: 'red', group: '世界组',
+    title: '深渊的起源与真实边界', tag: '媒体列两大未解之一',
+    quote: '深渊的本质，是一切「不会发生的命运」的恨意。',
+    detail: '6.4 只给本质（恨意）与「可凭空诞生」的活口；艾莉丝原话「深渊未必从外而来，也能凭空诞生」，社区亦指出「现实的提瓦特深渊不会从中自然诞生，目前的深渊都是从外部渗入的」。纯内生与纯外来都别写死。',
+    level: '③媒体', watch: ''
+  },
+  {
+    id: 'O11', x: 18, y: 62, size: 'md', tone: 'blue', group: '世界组',
+    title: '终竟的花海的坐标', tag: '官方未给坐标',
+    quote: '在我旅途的终点，我来到了一个叫做「终竟的花海」的地方…你觉得……那会是一种巧合吗？',
+    detail: '因提瓦特＝坎瑞亚国花、《足迹》结尾花海与荧头花一致，社区主流认为在坎瑞亚／天空岛／虚假之天外。米游社整理给出「空曾经旅行的起点是坎瑞亚，终点是终竟的花海」。\n官方从未给坐标；正确中立表述是「花是坎瑞亚的花，花海官方未给坐标」，不做反向断言。',
+    level: '②③', watch: ''
+  },
+  {
+    id: 'O12', x: 50, y: 79, size: 'md', tone: 'gold', group: '世界组',
+    title: '新世界与提瓦特如何共存', tag: '双方都留了口',
+    quote: '「新世界」的引入是一种变量，随时可能会影响提瓦特的局势…至冬必须时刻做好抗争的准备。',
+    detail: '血亲「等新世界准备就绪，我一定会第一时间来提瓦特接你的」；天理「我还来得及重新调整天空岛到足以应对一切威胁的状态」；女皇「不过，在未来，不确定因素还有很多」。',
+    level: '①', watch: ''
+  },
+  {
+    id: 'O13', x: 22, y: 34, size: 'md', tone: 'blue', group: '人物与余账',
+    title: '戴因最终命运 / 最后的门扉', tag: '《足迹》立项',
+    quote: '若你理解旅途的意义，就上前来，击败我，命令我让路，向我证明你比我更适合拯救她。',
+    detail: '「我的记忆已经磨损了太多，但我总还记得，她也喜欢这些花」；「拯救她」所指社区分歧。媒体列为核心未解。',
+    level: '①立项', watch: ''
+  },
+  {
+    id: 'O14', x: 78, y: 32, size: 'md', tone: 'gold', group: '人物与余账',
+    title: '尾声·终竟的花海（Epilogue）', tag: '已列为 upcoming',
+    quote: '你的旅途已经告终，但你仍未越过最后的门扉。',
+    detail: '英文 Wiki 标注 upcoming content，定义为 set in The Sea of Flowers at the End 的魔神任务章节；BWiki「尾声：终竟的花海」记「这是游戏情节中最后的主线任务…尽管会有其他的世界任务与重大事件」。官方未给版本号与日期。',
+    level: '②③', watch: ''
+  },
+  {
+    id: 'O15', x: 41, y: 88, size: 'md', tone: 'gold', group: '人物与余账',
+    title: '把提瓦特作为新的家园', tag: '最后一幕',
+    quote: '或许我们真的可以把提瓦特作为新的「家园」，结束那无尽的星间旅行…你觉得可行吗？',
+    detail: '血亲明说「等我们下一次的旅行结束，等我追寻到了想要的答案之后」——一定是最后一幕，不会近期兑现；与《空中荧火》「想走被拦」构成正反打。',
+    level: '①立项', watch: ''
+  },
+  {
+    id: 'O16', x: 60, y: 88, size: 'sm', tone: 'red', group: '人物与余账',
+    title: '熟悉感的解释 / 大一统理论', tag: '低置信',
+    quote: '偏偏在这里遇见，未免太过巧合。',
+    detail: '与 O01 同源。「天理＝飞船 AI」这类大一统理论能把巧合串起来，但目前靠衣装文案的「它」与社区推演，游戏内无可复核逐字支撑，不采用。',
+    level: '低', watch: ''
+  },
+  {
+    id: 'O17', x: 12, y: 78, size: 'sm', tone: 'blue', group: '人物与余账',
+    title: '「成愿宝珠」是否入主线', tag: '低强度转录',
+    quote: '宝珠中蕴藏着令新世界萌芽的根本种子，并拥有实现持有者种种愿望的力量。',
+    detail: '仅视频转录，待核。',
+    level: '④待核', watch: ''
+  },
+  {
+    id: 'O18', x: 88, y: 76, size: 'sm', tone: 'blue', group: '人物与余账',
+    title: '钟离「最后的契约」余账', tag: '壶与炼金术',
+    quote: '应该是摩拉克斯那个「立圆法」的应用吧。',
+    detail: '女皇尘歌壶语音、至冬禁炼金术、翠玉录与「仿拟『空』之权能」的祝圣秘境；7.3「遵照与璃月的契约以及女皇的托付，神之心将交由摩拉克斯使用」。多为社区串联，未成主线结论。',
+    level: '③', watch: ''
+  },
+  {
+    id: 'O19', x: 10, y: 20, size: 'sm', tone: 'violet', group: '人物与余账',
+    title: '「原神」存放者的苏醒', tag: '社区提问',
+    quote: '闪亮之处，即「剥离式神识、实在本体与心智存储核心」…亦可简称为温妮莎的存放处。',
+    detail: '温妮莎等被剥离归档的「原神」是否会被解放、成为打破轮回的变量——社区提问，官方未答。',
+    level: '③', watch: ''
+  },
+  {
+    id: 'O20', x: 90, y: 18, size: 'sm', tone: 'red', group: '人物与余账',
+    title: '版本排期', tag: '一律降级',
+    quote: '今后，旅行者将冒险于更广阔的世界，与更多伙伴相遇。',
+    detail: '7.6 提瓦特终章、戴因周本 BOSS、8.0 新风国坎瑞亚、「七贤士」等全是舅舅/社区推导；4Gamer 访谈明确「具体去哪、什么时候去，一个字没提」。纪念站下一篇章 2027-01-15 20:00 是页面显示／媒体口径，官网只说「后续篇章将陆续免费开放」。',
+    level: '④', watch: ''
+  }
+];
+
+const NODES = [
+  { id:'C01', group:'A · 命运的织机链', title:'「命运的织机」首次出现', tag:'1.4', quote:'「命运的织机」，原动计划', detail:'第一章·第四幕「我们终将重逢」，戴因从深渊法师身上截获的信：「将敌人的信仰作为薪柴，为高贵的王子殿下献上荣光」；成就「将诸神的力量付之一笑」。', level:'①' },
+  { id:'C02', group:'A · 命运的织机链', title:'织机的内核是深渊', tag:'3.6', quote:'而我现在非常确信…那种力量就是…「深渊」吧？', detail:'第三章·第六幕「卡利贝尔」：克洛达尔认出力量、说「他可以重新纺织自己的命运了」「在那极度的悲伤之中诞生，他将会成为…『命运的织机』」；旅行者「那的确是深渊的东西…」；克洛达尔对血亲「因为你就代表着深渊」。', level:'①' },
+  { id:'C03', group:'A · 命运的织机链', title:'织机构成与「搭建」修正', tag:'4.7', quote:'极度的悲伤与苦痛，血脉中流淌的期望与悔恨，再加上量级超乎常识的深渊力量', detail:'卡利贝尔：「命运的织机只是利用我『搭建』了起来」「现在在你面前的我，不过是命运的织机中残留的一个意识罢了」——推翻 3.6「卡利贝尔成为织机」的字面读法。', level:'①' },
+  { id:'C04', group:'A · 命运的织机链', title:'织机＝编织地脉的世界级工具', tag:'4.7', quote:'直至可以编织出真正的地脉…从而成为真正「世界级」的工具', detail:'「起初只能用来创造和投放一些记忆」「当命运的织机彻底完成…低层次的影响记忆的能力便会消失」；「提瓦特的地脉体系深深根植于星球，创造新的地脉既无法『替代』又无法『延展』」。', level:'①' },
+  { id:'C05', group:'A · 命运的织机链', title:'卡利贝尔的结局', tag:'睡前故事', quote:'安睡吧，父亲。安睡吧，我爱的人们。', detail:'投放「戴因将眼睛交给旅行者」的虚假记忆 → 眼睛被血亲夺走、织机完成 → 借「创造记忆」机能最强时向全体丘丘人投放关于童话与爱的睡前故事 → 意识消散；并用织机为双子留下「不知何时的合影」。', level:'①②' },
+  { id:'C06', group:'A · 命运的织机链', title:'5.7 织出「新世界的经纬图」', tag:'你存在的时空', quote:'为了得到与天理对等进行对话的资格，我需要「一整个世界」与之对抗。', detail:'血亲借夜神之国这个「例外」与夜神谈判获准；「以一朵『因提瓦特』花为基底，创造并展开了一个关于五百年前的坎瑞亚的空间，叠加于现在纳塔的时空之上」；「以记忆为原料、以叠加态时空为模板…其中交错盘结的正是『新坎瑞亚』的地脉」。', level:'①②' },
+  { id:'C07', group:'A · 命运的织机链', title:'7.3 向导笔记给织机定名', tag:'向导笔记', quote:'以「记忆」为质料，通过深渊力量来编织地脉的工具。', detail:'「由深渊教团所发起的，『命运的织机计划』的核心」。', level:'①' },
+  { id:'C08', group:'A · 命运的织机链', title:'织机缺的「后一半」被补上', tag:'纪念站', quote:'古代坎瑞亚获得了这个漂流而来的技术，但是只有前一半', detail:'至覆灭都无力让经纬图覆盖现实；7.3 由阿斯莫代的空间权能（容器）＋伊斯塔露的时间权能（历史）补齐。', level:'②' },
+
+  { id:'C09', group:'B · 深渊本质链', title:'深渊的本质', tag:'6.4', quote:'深渊的本质，是一切「不会发生的命运」的恨意。', detail:'「捕风的归客」／「巨龙与自由的变奏」：艾莉丝转述芭比洛斯；「一件事发生的同时，意味着另一种可能性的消弭」；「它不求诞生，只想毁灭一切」「因为它自认为是被剥夺者吧」。', level:'①' },
+  { id:'C10', group:'B · 深渊本质链', title:'深渊可以「凭空诞生」', tag:'6.4', quote:'那就是深渊力量的雏形，若不加以干涉，它会演化成真实的深渊力量。', detail:'「我们利用再现过去的魔法，掺入变量，令『不会发生的命运』距离现实很近很近」。', level:'①' },
+  { id:'C11', group:'B · 深渊本质链', title:'神圣规划为什么锁死命运', tag:'黑玛门尼', quote:'时间是环形的…正因如此，当我们锚定命运时，深渊也在时间的尽头锚定了我们。', detail:'天理为避免深渊染指提瓦特，以神圣规划锚定命运、将未被选择的可能性扼杀在摇篮；7.3 天理逐字「必须将一切『可能』都扼杀在摇篮中」互证。', level:'②' },
+  { id:'C12', group:'B · 深渊本质链', title:'深渊＝被丢弃的可能性', tag:'强推论', quote:'', detail:'把 C02/C03/C07/C09/C11 叠起来：织机质料、驱动力、内核残识全为深渊，而深渊本体是「不会发生的命运」的恨意。注意：官方无「织机就是深渊」的逐字句，本条为强推论，不 upgrade 为实锤。', level:'①＋强推论' },
+
+  { id:'C13', group:'C · 天理／诺迦法／原神', title:'「原神」遮字 = 原神', tag:'7.2', quote:'灰烬中如果留下了最初的心，那他就达成了原神的真实。', detail:'第七章·第六幕：玛薇卡「原本还以为这句话和深渊战争有关，没想到，是和原神的秘密有关啊」；「在第七章·第六幕最终揭晓盖住的部分为『原神』」；六年猜「超越／登神／天理／重燃」全部作废。', level:'①②' },
+  { id:'C14', group:'C · 天理／诺迦法／原神', title:'「原神」不是成神，是存放处', tag:'神之座', quote:'闪亮之处，即「剥离式神识、实在本体与心智存储核心」…亦可简称为温妮莎的存放处。', detail:'「在最后的 42 天内，请挑选出…一位神之眼持有者，也就是『原神』——他们将作为本次文明最后的记录，登上天空岛」；「生命的存在形式无关紧要，原神最重要的职责是引导命运」。', level:'①②' },
+  { id:'C15', group:'C · 天理／诺迦法／原神', title:'诺迦法的来源与目的', tag:'7.2', quote:'我所诞生的世界已然消亡，无从获取外部信息，只能利用文明的衍化反哺系统，以取得进步。', detail:'「生命，文明，管理者都需要回归初始状态」；「理应被毁灭的文明并非都是失败的文明，同理，证明自身价值的文明，依旧需要被毁灭」；文明「以薪柴形容更加贴切」。', level:'①②' },
+  { id:'C16', group:'C · 天理／诺迦法／原神', title:'天理苏醒与「最高优先级威胁」', tag:'7.3', quote:'我察觉到了来自「新世界」的威胁。', detail:'「其中被我的意识判定为最高优先级的事项…而是『新世界』正在诞生的气息」「我启动了一些应急措施，但在当下这个时间点，已经来不及完全扼杀」「我还来得及重新调整天空岛到足以应对一切威胁的状态」。', level:'①' },
+  { id:'C17', group:'C · 天理／诺迦法／原神', title:'天理为何忌惮', tag:'理念', quote:'身为造物主，我并不畏惧你们…我只畏惧造物在毫不知情中押上一切，包括自身的性命。', detail:'「为此，我不会容许任何造物踏入关于世界命运的赌局，无论有多少胜算」「我的『规划』正是为了阻止『意外』出现而存在的」。忌惮的是「唯一命运→文明衍化→拟合样本」这套生产线作废。', level:'①' },
+  { id:'C18', group:'C · 天理／诺迦法／原神', title:'女皇对「原神」体系的反思', tag:'这一次', quote:'你让「这一次」的世界变得更加美好了，不需要「下一次」的存在。', detail:'「『原神』这个概念由天理所划定，服务于天理的规则。旨在让那些被神选中的人成为『命运的向量』，使下次的世界变得更美好一些」；派蒙「『这一次』的，才是最重要的！因为，这可是你爱着的世界呀」。', level:'①' },
+  { id:'C19', group:'C · 天理／诺迦法／原神', title:'女皇复活、降临者位格与慈爱权能', tag:'7.3', quote:'瓦沙嘉留下慈爱的权能，消解诅咒，还世间真貌。', detail:'三降遗产／「命运备份」复活；诅咒绑在赴死的安娜丝塔夏身上，重生的她「没注册户口」而具降临者位格；死亡经历升华「慈爱」权能得以消解诅咒；丑角婉拒优先留给女皇。', level:'①②③' },
+  { id:'C20', group:'C · 天理／诺迦法／原神', title:'火神之心去向', tag:'6.0–7.2', quote:'', detail:'纳西妲用火神之心烧世界树 → 三降残存意识循迹带走 → 至冬被女皇误作魔兽斩杀、随尸骸隐匿 → 圣土化解除后降临者凭不受世界树干扰的认知识破尸骸本质，取回火神之心并解封三降留在至冬宫地下室的「命运备份」。', level:'①②' },
+
+  { id:'C21', group:'D · 新世界涌现链', title:'七卷被封印的经纬图', tag:'纪念站', quote:'实际上一共完成了七卷被封印的「经纬图」。', detail:'「经纬图的设定…涉及后面新篇章的底层设定…我得去请示一下小螺号老师」「你的血亲所展示的『经纬图』凝聚了坎瑞亚人后悔与不甘所凝聚的幻想」「大概深渊教团只知道怎么开，不知道怎么停吧」「再多的……就请期待吧」。档案自带「与游戏实际内容可能存在差异」免责。', level:'②' },
+  { id:'C22', group:'D · 新世界涌现链', title:'阿斯莫代跳反的三笔账', tag:'空之执政', quote:'她爱那位新的主人胜过爱自己。', detail:'「你存在的时空」后主动找血亲效忠 → 给自己下效忠诅咒、切断与天空岛联系、窃取部分空之权能 → 以空间权能开辟承载地脉的新空间 → 借来时间的力量为新世界灌注演化所需的漫长历史；幕间 PV「神的局限性」三影找不到她。', level:'②' },
+  { id:'C23', group:'D · 新世界涌现链', title:'7.3 新世界开始涌现', tag:'第八章', quote:'通过「经纬图」的力量使得「新世界」开始涌现。', detail:'天空岛进入封闭模式、全部机能转向防御与修复、全域监护失效；过场可见「带有特殊标志的七元素」的新世界（叠加于提瓦特现有世界节点，类似平行世界）。', level:'①②' },
+  { id:'C24', group:'D · 新世界涌现链', title:'金色时针＝伊斯塔露的力量', tag:'单一转述', quote:'', detail:'过场画面「七个『国度』汇聚成一颗星球，中心可见一根金色时针；文案注释将这根时针与伊斯塔露的力量关联」——画面描述可引用，「8.0 的新坎瑞亚」是攻略作者标注，不作排期结论。', level:'③' },
+  { id:'C25', group:'D · 新世界涌现链', title:'血亲对新世界的定位', tag:'引导者', quote:'比起成为那样的「掌控者」，我更希望自己能够成为「引导者」。', detail:'「直到最后…当我面对『天理』时，这个世界也能够自己选择站在我的身边」；「新世界的涌现还需要一点时间，它尚未完全来到现实」「涌现过程可能会受到它的干扰，又或者……它已经用过什么手段了」。', level:'①③' },
+  { id:'C26', group:'D · 新世界涌现链', title:'「和记忆不一样」是预埋的不适感', tag:'7.3整理', quote:'', detail:'重构地脉在新环境演化会与记忆中的坎瑞亚有差别；「通过新世界，既能实现坎瑞亚的复国，还能重新走一遍旅程」。', level:'③' },
+
+  { id:'C27', group:'E · 双子身世／身份链', title:'「陨星」＝双子飞船', tag:'开服', quote:'世界崩坏之后，两颗陨星落在世界中央…降临大地的双子，正有一人将要醒来。', detail:'6.x 挪德卡莱落地、飞行日志／衣装文案补齐；飞船 AI 找「拥有『潜力』的世界。不然，毁灭很快就会再度追上」。', level:'②③' },
+  { id:'C28', group:'E · 双子身世／身份链', title:'坎瑞亚是「第二故乡」不是出身', tag:'5.7', quote:'我会将坎瑞亚作为我的第二故乡。', detail:'「五百年前，刚刚来到坎瑞亚的时候…我的记忆一片空白」；世界树里血亲「忽然出现在坎瑞亚」；愚人众不把其列入降临者。', level:'①③' },
+  { id:'C29', group:'E · 双子身世／身份链', title:'5.7 三把钥匙与伊斯塔露闭环', tag:'蒂莱尔', quote:'居然会是五百年后的我所做的事促成了这一切…是在讽刺我吗，伊斯塔露。', detail:'蒂莱尔拿旅行者的休眠舱钥匙找到五百年前正要救坎瑞亚的血亲 → 血亲选择「第一时间去见你」 → 发现旅行者尚未苏醒、钥匙还在身上 → 立刻带其逃离 → 开场《空中荧火》被阿斯莫代拦下。', level:'①②' },
+  { id:'C30', group:'E · 双子身世／身份链', title:'伊斯塔露干预已实锤', tag:'时之执政', quote:'这其中一定有「时之执政」伊斯塔露的影响吧…不然这场相遇应该是绝对不会成立的。', detail:'为深渊教团新世界注入漫长历史的大概率也是她。', level:'①②' },
+  { id:'C31', group:'E · 双子身世／身份链', title:'派蒙身世（第一层）', tag:'7.0', quote:'派蒙来自天空岛，是天空岛的造物。', detail:'第七章·第二幕「死魂灵的夜曲」：丑角揭露派蒙是五百年前借坎瑞亚技术从天空岛接引而来的造物，降临心智如婴儿，曾被献给「黑王」却遭嫌弃，坎瑞亚灾变后身负诅咒、遗失全部记忆；若娜瓦：这东西虽是天空岛造物，「又不蕴含任何天空岛的力量，更别说权能」。未解的是第二层。', level:'②③' },
+  { id:'C32', group:'E · 双子身世／身份链', title:'戴因／五大罪人／维瑟弗尼尔', tag:'坎瑞亚', quote:'', detail:'戴因「末光之剑」、不死诅咒、追猎五罪人；维瑟弗尼尔＝「预言家」、戴因兄长、克洛达尔跪拜的「罪人」；7.3 血亲回忆终竟的花海遇到「刚成为罪人，正要离开提瓦特」的维瑟弗尼尔。', level:'①②' },
+  { id:'C33', group:'E · 双子身世／身份链', title:'「人之子」被官方承认是伏笔', tag:'纪念站', quote:'特此澄清：此处的「人之子」还真是伏笔。它在此处并不指旅行者。', detail:'「『人之子』究竟是救世者的特指措辞，还是泛指提瓦特人类呢？」「『僭越』又为何事呢？」——「是伏笔、不指旅行者」已完结；具体所指仍未解。', level:'②' },
+
+  { id:'C34', group:'F · 开服文本回收链', title:'《珍珠之歌》第一位王储', tag:'1.0', quote:'但她却被欺骗，忘记了自己的高贵，以为自己是黑暗之国的王。', detail:'「但是不必担心，第二位王储已经上路了」——与「反主是假的」一线同源；官方未盖章「这就是复制体」。', level:'②' },
+  { id:'C35', group:'F · 开服文本回收链', title:'7.0 无忧庭院立誓', tag:'无论多少遍', quote:'如果他变了…那我就会重新爱上他…无论多少遍。', detail:'原初之人「你曾经一度深爱的血亲已不是你的血亲…他变作另一个人，他变成别的你永远未曾设想的模样…你会怎么做」→ 身份翻牌不会写成拔刀决裂。', level:'①' },
+  { id:'C36', group:'F · 开服文本回收链', title:'《足迹》PV 全方位印证', tag:'2021', quote:'', detail:'7.3 收网被认为「全方位印证 2021 年《足迹》」：至冬举旗、众神集结、天理露面、女皇与天理对谈；「纲门」梗与月之七单版本回收 50+ 伏笔的社区统计。', level:'①②' },
+  { id:'C37', group:'F · 开服文本回收链', title:'钟离「天星／Planet Befall」', tag:'1.1', quote:'', detail:'名片「钟离·天星」英文名 Planet Befall，西/法/俄等语种译作「星雨／流星坠落／彗星坠落」，3.7 七圣召唤卡牌同名；「岩主天星」与「钟离本源＝天外陨星」属考据推论，不是实锤。', level:'①②' },
+  { id:'C38', group:'F · 开服文本回收链', title:'「一夜安眠」的两层花', tag:'12/10', quote:'极夜如未融冰，折射着遥远黎明的光。为那些徘徊在苦寒与仇恨之中的生命，带来一夜安眠。', detail:'画面：石碑前「冰塑的霜仙花」（社区考据，花语「永不消逝的希望」）、醒来后「花朵从冰壳里绽开」铺满废土（玩家辨认因提瓦特）；丑角「受诅咒之人，跟上来」「替我燃烧这旧世界」；「古纳托弗勒尔」计划；坎瑞亚灵魂簇拥女皇、丑角得到灾变以来第一次入睡。官方未写花名、未给花海坐标。', level:'③' },
+  { id:'C39', group:'F · 开服文本回收链', title:'「我们终将重逢」档案页', tag:'纪念站', quote:'戴因的登场揭示着「真正主线」的开端。', detail:'「毕竟『两人的关系』和『世界的命运』在目前的旅行者心里是差不多等价的」；同页官方主动收掉假伏笔：逆位神像「这个真不在大纲里」、主角元素技能是七神简化版「纯属巧合」、Paimon 缩写「倒也没那么复杂」。', level:'②' },
+  { id:'C40', group:'F · 开服文本回收链', title:'4Gamer 访谈定调', tag:'12/16', quote:'今后，旅行者将冒险于更广阔的世界，与更多伙伴相遇。', detail:'「在『提瓦特篇』走向高潮的同时，《原神》漫长的故事也将迈入下一阶段」；「世界观和主线故事的展开，从开发初期阶段起就有相对长期且明确的计划」；挪德卡莱用于「填补创作者与玩家之间的信息差」。具体地点、版本号、日期一个没给。', level:'③' },
+
+  { id:'C41', group:'G · 其他已回收', title:'7.3 双子重逢', tag:'第八章', quote:'我怎么觉得你变开朗了不少，真的是你吗？不会是什么替身之类的把戏吧？', detail:'阿斯莫代开辟「不会被任何人感知」的赤色独立空间；血亲伸手把冲来的旅行者揽入怀中；「我果然什么都瞒不住你…对不起」；约下一段旅行一起走。', level:'①' },
+  { id:'C42', group:'G · 其他已回收', title:'7.3 结尾双向约定', tag:'回家', quote:'「爱上这个世界」也是旅行的意义之一。', detail:'「等我们下一次的旅行结束，等我追寻到了想要的答案之后…或许我们真的可以把提瓦特作为新的『家园』，结束那无尽的星间旅行…你觉得可行吗？」；「目前为止，我非常赞同这个选择」；「等新世界准备就绪，我一定会第一时间来提瓦特接你的」。', level:'①' },
+  { id:'C43', group:'G · 其他已回收', title:'派蒙「一直会有你在」', tag:'7.3', quote:'谢谢你让派蒙成为了你的伙伴，无论你要去哪里，都别忘了带上派蒙哦！', detail:'7.3 处理派蒙「你不会因为我是『天空岛的造物』就不要我了吧」的焦虑；结尾旅行者明确将同派蒙继续踏上旅途；官方先行放出派蒙篇最后一页「致我亲爱的旅行者」的信。', level:'①③' },
+  { id:'C44', group:'G · 其他已回收', title:'外围数字与投票线', tag:'销账', quote:'', detail:'7.3 相关投票数字（51.5% 正式通过／1.8% 事前民调）、桑哈杰武器碎片（5.8 已用完）、队长「6.5 苏醒说」（无官方支撑，7.3 已安息退场）等外围条目已销账；不列为实锤主线。', level:'③' },
+  { id:'C45', group:'G · 其他已回收', title:'突破材料文案与「原神」闭环', tag:'7.2', quote:'能定义原神的，只有原神自己啊。', detail:'各国突破材料文案对应诸神试炼答案；「原石＝无主的愿望凝结」与「原神＝命运向量／剥离式神识」为同一段剧情两面。', level:'①②' },
+  { id:'C46', group:'G · 其他已回收', title:'坎瑞亚两重诅咒与降临者序列', tag:'收网', quote:'', detail:'不死诅咒（纯血坎瑞亚人）／丘丘化诅咒；戴因戒指、飞船钥匙闭环、黑王伊尔明、五大罪人名单、降临者序列与「天理的维系者＝空之执政阿斯莫代」等，均在多轮核验中确认已回收。', level:'①②' }
+];
+
+function groupBy(arr, key) {
+  return arr.reduce((m, o) => { (m[o[key]] = m[o[key]] || []).push(o); return m; }, {});
+}
+
+</script>
+
+<script>
+
+(() => {
+  const CFG = { spin:0.11, drift:2.2, dustN:420, fov:1.45, dpr:1.75 };
+  const TONE = { blue:[.54,.64,1], violet:[.78,.64,1], red:[1,.42,.53], gold:[.94,.79,.53] };
+  const cv = document.getElementById('gl');
+  const gl = cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,
+                                    preserveDrawingBuffer:true});
+  const view = document.getElementById('view-stars');
+  const host = document.getElementById('stars');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { CFG.spin=0.05; CFG.drift=0.75; CFG.dustN=220; }
+  if (!gl) { fallback(); return; }
+
+  
+  const VS = `
+    attribute vec3 a_pos; attribute vec3 a_color; attribute float a_size;
+    attribute float a_phase; attribute float a_kind;
+    uniform float u_time, u_aspect, u_rotY, u_rotX, u_pixels, u_fov, u_drift, u_zoom;
+    uniform vec3 u_coreColor;
+    varying vec3 v_color; varying float v_alpha, v_kind;
+    void main(){
+      vec3 p = a_pos; vec3 c = a_color; float k = a_kind;
+      if(k > 1.5){ c = u_coreColor; }
+      if(k < 0.5){ p.z = mod(a_pos.z - u_time*u_drift, 58.0) + 1.5; }
+      float cy=cos(u_rotY), sy=sin(u_rotY);
+      p = vec3(p.x*cy + p.z*sy, p.y, -p.x*sy + p.z*cy);
+      float cx=cos(u_rotX), sx=sin(u_rotX);
+      p = vec3(p.x, p.y*cx - p.z*sx, p.y*sx + p.z*cx);
+      p.z = max(p.z, 0.6);
+      float f = u_fov * u_zoom;
+      gl_Position = vec4(p.x*f/(p.z*u_aspect), p.y*f/p.z, 0.0, 1.0);
+      gl_PointSize = a_size * u_pixels / p.z;
+      v_color = c;
+      v_alpha = 0.70 + 0.30*sin(u_time*1.5 + a_phase);
+      v_kind = k;
+    }`;
+  const FS = `
+    precision mediump float;
+    varying vec3 v_color; varying float v_alpha, v_kind;
+    uniform float u_mode;
+    uniform vec3 u_netColor;
+    void main(){
+      if(u_mode > 0.5){
+        gl_FragColor = vec4(mix(v_color,u_netColor,0.55)*1.45, 0.30*v_alpha); return;
+      }
+      float d = length(gl_PointCoord - 0.5) * 2.0;
+      if(d > 1.0) discard;
+      float halo = pow(1.0 - d, 2.0);
+      float core = pow(max(0.0, 1.0 - d*1.9), 3.0);
+      float a = halo*0.62 + core*1.0;
+      vec3 c = v_color*(0.80 + core*1.9);
+      if(v_kind > 0.5){
+        float ring = smoothstep(0.62,0.70,d)*(1.0-smoothstep(0.76,0.86,d));
+        a += ring*0.34; c += v_color*ring*0.8;
+        float cross = (1.0-smoothstep(0.0,0.055,abs(gl_PointCoord.x-0.5)))
+                    + (1.0-smoothstep(0.0,0.055,abs(gl_PointCoord.y-0.5)));
+        cross *= pow(max(0.0,1.0-d), 2.0);
+        a += cross*0.42; c += v_color*cross*0.75;
+      }
+      gl_FragColor = vec4(c, a*v_alpha);
+    }`;
+  function sh(t,s){ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }
+  const pr = gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  const A = { pos:gl.getAttribLocation(pr,'a_pos'), color:gl.getAttribLocation(pr,'a_color'),
+              size:gl.getAttribLocation(pr,'a_size'), phase:gl.getAttribLocation(pr,'a_phase'),
+              kind:gl.getAttribLocation(pr,'a_kind') };
+  const U = {}; ['time','aspect','rotY','rotX','pixels','fov','drift','zoom','mode',
+                 'coreColor','netColor']
+    .forEach(k=>U[k]=gl.getUniformLocation(pr,'u_'+k));
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+  gl.disable(gl.DEPTH_TEST);
+
+  
+  const STRIDE=9, F=4;
+  let W=0,H=0,aspect=1, mainPts=[], starBuf=null, dustBuf=null, lineBuf=null, lineN=0;
+  function buf(arr){ const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW); return b; }
+  function buildMain(){
+    mainPts=[]; const arr=[];
+    STARS.forEach(s=>{
+      const z = s.size==='lg'?9 : s.size==='md'?12 : 15;
+      const sx=(s.x/50-1)*0.86, sy=(1-s.y/50)*0.86;
+
+      const p={ x:sx*z*aspect/CFG.fov, y:sy*z/CFG.fov, z:z };
+      const c=TONE[s.tone]||TONE.blue, sz=s.size==='lg'?1.55:s.size==='md'?1.08:.74;
+      mainPts.push({s,p,c});
+      arr.push(p.x,p.y,p.z,c[0],c[1],c[2],sz,Math.random()*6.28,1);
+    });
+
+    arr.push(0,0,26, .54,.64,1, 3.6, 0.4, 2);
+    if(starBuf)gl.deleteBuffer(starBuf); starBuf=buf(arr);
+  }
+  function buildDust(){
+    const arr=[];
+    for(let i=0;i<CFG.dustN;i++){
+      const a=Math.random()*6.28, r=Math.sqrt(Math.random())*30;
+      arr.push(Math.cos(a)*r, Math.sin(a)*r*0.8, 1.5+Math.random()*56.5,
+               .68,.76,1, .055+Math.random()*.115, Math.random()*6.28, 0);
+    }
+    dustBuf=buf(arr); window.__dustN=CFG.dustN;
+  }
+  function buildLines(){
+    const arr=[], R=15, seg=48, gold=[.94,.79,.53], blue=[.55,.65,1];
+    const put=(x,y,z,c)=>arr.push(x,y,z,c[0],c[1],c[2],0,0,0);
+    for(let li=0;li<5;li++){
+      const lat=(-60+li*30)*Math.PI/180, rr=R*Math.cos(lat), yy=R*Math.sin(lat);
+      const c=(li===2)?gold:blue;
+      for(let i=0;i<seg;i++){
+        const a=i/seg*6.283, b=(i+1)/seg*6.283;
+        put(Math.cos(a)*rr,yy,Math.sin(a)*rr,c); put(Math.cos(b)*rr,yy,Math.sin(b)*rr,c);
+      }
+    }
+    for(let j=0;j<8;j++){
+      const lon=j/8*6.283, c=(j%2===0)?gold:blue;
+      for(let i=0;i<seg;i++){
+        const t=i/seg*Math.PI, u=(i+1)/seg*Math.PI;
+        const P=(v)=>[R*Math.sin(v)*Math.cos(lon), R*Math.cos(v), R*Math.sin(v)*Math.sin(lon)];
+        const a=P(t), b=P(u); put(a[0],a[1],a[2],c); put(b[0],b[1],b[2],c);
+      }
+    }
+    lineN=arr.length/STRIDE; lineBuf=buf(arr);
+  }
+  function resize(){
+    const d=Math.min(devicePixelRatio||1,CFG.dpr);
+    W=cv.clientWidth; H=cv.clientHeight; aspect=W/H;
+    cv.width=Math.round(W*d); cv.height=Math.round(H*d);
+    gl.viewport(0,0,cv.width,cv.height);
+    buildMain();
+  }
+  buildDust(); buildLines(); resize();
+  addEventListener('resize',resize,{passive:true});
+
+  
+  let dragging=false, dragMoved=false, lx=0, ly=0, dragY=0, dragX=0;
+  let parallaxX=0, parallaxY=0, zoom=1, zoomTarget=1, hold=0, swayT=0;
+  let travel=0, pid=null;
+  
+  let freeze=0, blend=1, fFullY=0, fFullX=0, fSwayY=0, fSwayX=0;
+  let curFullY=0, curFullX=0, curSwayY=0, curSwayX=0;
+  let fDragY=0, fDragX=0;
+  const PAUSE_SEC=10;
+  function freezeNow(sec,force){
+    if(freeze<=0){
+      fFullY=curFullY; fFullX=curFullX; fSwayY=curSwayY; fSwayX=curSwayX;
+      fDragY=dragY; fDragX=dragX;
+    }
+    freeze=force?sec:Math.max(freeze,sec); blend=0;
+  }
+  
+  const CORE_DEFAULT=[.54,.64,1];
+  let coreCur=CORE_DEFAULT.slice(), coreTarget=CORE_DEFAULT.slice();
+  function setCore(rgb){ coreTarget = rgb ? rgb.slice() : CORE_DEFAULT.slice(); }
+
+  view.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.star,.card,.topbar,.veil'))return;
+    dragging=true; dragMoved=false; travel=0; pid=e.pointerId;
+    lx=e.clientX; ly=e.clientY;
+
+    try{ view.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  function endDrag(){
+    if(dragging&&dragMoved)freezeNow(PAUSE_SEC);
+    dragging=false; pid=null;
+  }
+  addEventListener('pointerup',endDrag);
+  addEventListener('pointercancel',endDrag);
+  addEventListener('pointermove',e=>{
+    parallaxX=(e.clientX/innerWidth-.5); parallaxY=(e.clientY/innerHeight-.5);
+    if(!dragging)return;
+    if(pid!==null && e.pointerId!==pid)return;
+    const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+    travel+=Math.hypot(dx,dy);
+    if(travel>3)dragMoved=true;
+    dragY=Math.max(-.22,Math.min(.22,dragY+dx*.0018));
+    dragX=Math.max(-.12,Math.min(.12,dragX+dy*.0012));
+  },{passive:true});
+  
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+  
+  function project(p,ry,rx){
+    const cy=Math.cos(ry),sy=Math.sin(ry);
+    let x=p.x*cy+p.z*sy, z=-p.x*sy+p.z*cy;
+    const cx=Math.cos(rx),sx=Math.sin(rx);
+    let y=p.y*cx-z*sx; z=p.y*sx+z*cx;
+    z=Math.max(z,.6);
+    const f=CFG.fov*zoom;
+    return { x:(x*f/(z*aspect)*.5+.5)*W, y:(.5 - y*f/z*.5)*H, z:z };
+  }
+  function bind(buf){
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    const off=(i,n)=>gl.vertexAttribPointer(A[i],n,gl.FLOAT,false,STRIDE*F,i*F);
+
+    gl.vertexAttribPointer(A.pos,3,gl.FLOAT,false,STRIDE*F,0);
+    gl.vertexAttribPointer(A.color,3,gl.FLOAT,false,STRIDE*F,3*F);
+    gl.vertexAttribPointer(A.size,1,gl.FLOAT,false,STRIDE*F,6*F);
+    gl.vertexAttribPointer(A.phase,1,gl.FLOAT,false,STRIDE*F,7*F);
+    gl.vertexAttribPointer(A.kind,1,gl.FLOAT,false,STRIDE*F,8*F);
+    for(const k in A)gl.enableVertexAttribArray(A[k]);
+  }
+  let last=performance.now(), t=0, raf=0;
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt;
+    const on=view.classList.contains('active');
+    if(!on)return;
+
+    if(hold>0)hold-=dt;
+    if(freeze>0){
+      freeze-=dt; blend=0;
+
+      const dY=dragY-fDragY, dX=dragX-fDragX;
+      fDragY=dragY; fDragX=dragX;
+      fFullY+=dY; fFullX+=dX;
+      fSwayY+=dY*.46; fSwayX+=dX*.46;
+    }else{
+      blend=Math.min(1,blend+dt*.70);
+      swayT+=dt*blend;
+      if(!dragging){ dragY*=Math.pow(.30,dt*blend); dragX*=Math.pow(.30,dt*blend); }
+    }
+    zoom+=(zoomTarget-zoom)*Math.min(1,dt*4);
+    for(let i=0;i<3;i++) coreCur[i]+=(coreTarget[i]-coreCur[i])*Math.min(1,dt*3.2);
+
+    const liveFullY=Math.sin(t*CFG.spin)*.24+dragY+parallaxX*.035;
+    const liveFullX=Math.cos(t*CFG.spin*.8)*.10+dragX+parallaxY*.025;
+    const liveSwayY=Math.sin(swayT*.9)*.045+dragY*.46;
+    const liveSwayX=Math.cos(swayT*.7)*.028+dragX*.46;
+    const lerp=(a,b,k)=>a+(b-a)*k;
+
+    const fullY=lerp(fFullY,liveFullY,blend), fullX=lerp(fFullX,liveFullX,blend);
+    const swayY=lerp(fSwayY,liveSwayY,blend), swayX=lerp(fSwayX,liveSwayX,blend);
+    curFullY=fullY; curFullX=fullX; curSwayY=swayY; curSwayX=swayX;
+
+    gl.useProgram(pr);
+    gl.uniform1f(U.time,t); gl.uniform1f(U.aspect,aspect);
+    gl.uniform1f(U.pixels,H*.40*Math.min(devicePixelRatio||1,CFG.dpr));
+    gl.uniform1f(U.fov,CFG.fov); gl.uniform1f(U.drift,CFG.drift); gl.uniform1f(U.zoom,zoom);
+    gl.uniform3fv(U.coreColor,coreCur); gl.uniform3fv(U.netColor,coreCur);
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+
+    gl.uniform1f(U.rotY,fullY); gl.uniform1f(U.rotX,fullX);
+    gl.uniform1f(U.mode,1); bind(lineBuf); gl.drawArrays(gl.LINES,0,lineN);
+
+    gl.uniform1f(U.mode,0);
+    bind(dustBuf); gl.drawArrays(gl.POINTS,0,CFG.dustN);
+
+    gl.uniform1f(U.rotY,swayY); gl.uniform1f(U.rotX,swayX);
+    bind(starBuf); gl.drawArrays(gl.POINTS,0,STARS.length+1);
+
+    for(const el of host.children){
+      const m=mainPts[+el.dataset.i]; if(!m)continue;
+      const q=project(m.p,swayY,swayX);
+      el.style.setProperty('--px',q.x+'px'); el.style.setProperty('--py',q.y+'px');
+      pos[m.s.id]=q;
+    }
+  }
+
+  window.__starPos = pos = {};
+  requestAnimationFrame(frame);
+  window.__engine = { zoomIn:()=>zoomTarget=1.22, zoomOut:()=>zoomTarget=1,
+                      hold:()=>hold=0.7, freeze:freezeNow,
+                      paused:()=>freeze>0, setCore:setCore };
+
+  
+  function fallback(){
+    cv.id='gl2d'; const c2=cv.getContext('2d'); let a=[],r2=0;
+    function rs(){const d=Math.min(devicePixelRatio||1,1.75);W=cv.clientWidth;H=cv.clientHeight;
+      cv.width=W*d;cv.height=H*d;c2.setTransform(d,0,0,d,0,0);aspect=W/H;
+      a=STARS.map(s=>{const z=s.size==='lg'?9:s.size==='md'?12:15;
+        return {s,p:{x:(s.x/50-1)*.86*z*aspect/CFG.fov,y:(1-s.y/50)*.86*z/CFG.fov,z},
+                c:TONE[s.tone]||TONE.blue};});
+      for(let i=0;i<CFG.dustN;i++)a.push({dust:1,x:(Math.random()-.5)*30,y:(Math.random()-.5)*24,z:1.5+Math.random()*56.5});
+    }
+    rs();addEventListener('resize',rs,{passive:true});
+    window.__starPos=pos={};
+    let tt=0, ry=0, fz=0;
+    (function loop(){requestAnimationFrame(loop);if(!view.classList.contains('active'))return;
+      tt+=.016; if(fz>0)fz-=.016; else ry=Math.sin(tt*CFG.spin)*.24;
+      c2.clearRect(0,0,W,H);
+      const cy=Math.cos(ry),sy=Math.sin(ry);
+      for(const o of a){
+        let p=o.dust?{x:o.x,y:o.y,z:(o.z-tt*CFG.drift)%58+1.5}:o.p;
+        let x=p.x*cy+p.z*sy, z=-p.x*sy+p.z*cy; z=Math.max(z,.6);
+        const f=CFG.fov;
+        const sx=(x*f/(z*aspect)*.5+.5)*W, sy2=(.5-p.y*f/z*.5)*H;
+        const r=Math.max(.6,(o.dust?.09:.9)*H*.30/z);
+        c2.beginPath();c2.arc(sx,sy2,r,0,7);
+        const c=o.dust?[.7,.78,1]:o.c;
+        c2.fillStyle=`rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${o.dust?.5:.9})`;
+        c2.shadowBlur=o.dust?0:22;c2.shadowColor=`rgb(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0})`;
+        c2.fill();c2.shadowBlur=0;
+        if(!o.dust){const el=host.children[STARS.indexOf(o.s)];
+          if(el){el.style.setProperty('--px',sx+'px');el.style.setProperty('--py',sy2+'px');pos[o.s.id]={x:sx,y:sy2};}}
+      }
+    })();
+    window.__engine={zoomIn:()=>{},zoomOut:()=>{},hold:()=>{},setCore:()=>{},
+                     freeze:s=>{fz=Math.max(fz,s)},paused:()=>fz>0};
+  }
+})();
+
+</script>
+
+<script>
+
+(() => {
+  const $ = s=>document.querySelector(s);
+  const host=$('#stars'), veil=$('.veil'), card=$('#card');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T_FLY=reduced?320:720, EASE='cubic-bezier(.22,1,.36,1)';
+  const TONE={blue:'var(--blue)',violet:'var(--violet)',red:'var(--red)',gold:'var(--gold)'};
+  
+  const TONE_RGB={blue:[.54,.64,1],violet:[.78,.64,1],red:[1,.42,.53],gold:[.94,.79,.53]};
+  let active=null, busy=false;
+
+  
+  STARS.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='star'; b.dataset.i=i; b.dataset.id=s.id;
+    b.setAttribute('aria-label',s.id+' '+s.title);
+    b.innerHTML=`<span class="star__label">${s.title}</span>`;
+    host.appendChild(b);
+    b.addEventListener('click',()=>open(s,b));
+  });
+  
+  const view=$('#view-stars');
+  let downX=0,downY=0,moved=false,down=false,travel=0;
+  view.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY;moved=false;down=true;travel=0;
+    if(window.__engine)window.__engine.hold();});
+  view.addEventListener('pointermove',e=>{
+    if(!down)return;
+    travel+=Math.hypot(e.clientX-downX,e.clientY-downY);
+    downX=e.clientX; downY=e.clientY;
+    if(travel>8)moved=true;
+  },{passive:true});
+  view.addEventListener('pointercancel',()=>{down=false;moved=true});
+  view.addEventListener('pointerup',e=>{
+    down=false;
+    if(moved||e.target.closest('.card,.topbar,.veil'))return;
+    let best=null,bd=36;
+    for(const s of STARS){
+      const p=window.__starPos[s.id]; if(!p)continue;
+      const d=Math.hypot(p.x-e.clientX,p.y-e.clientY);
+      if(d<bd){bd=d;best=s;}
+    }
+    if(best)open(best,host.querySelector(`[data-id="${best.id}"]`));
+  });
+
+  const C={top:$('#c-top'),title:$('#c-title'),tag:$('#c-tag'),quote:$('#c-quote'),
+           detail:$('#c-detail'),level:$('#c-level'),watch:$('#c-watch'),watchRow:$('#c-watchrow')};
+  function fill(s){
+    card.style.setProperty('--cc',TONE[s.tone]||TONE.blue);
+    C.top.innerHTML=`<span class="chip">${s.id} · ${s.group}</span><span class="chip chip--ghost">${s.level}</span>`;
+    C.title.textContent=s.title; C.tag.textContent=s.tag;
+    C.quote.textContent=s.quote||'（暂无官方逐字引文，见下方详情）';
+    C.quote.style.display=s.quote?'':'none';
+    C.detail.textContent=s.detail; C.level.textContent=s.level;
+    C.watch.textContent=s.watch||'—'; C.watchRow.style.display=s.watch?'':'none';
+  }
+  function fly(ax,ay,bx,by,c){
+    const f=document.createElement('div'); f.className='flyer'; f.style.setProperty('--c',c);
+    f.style.transform=`translate3d(${ax}px,${ay}px,0)`;
+    $('#view-stars').appendChild(f);
+    return f.animate([
+      {transform:`translate3d(${ax}px,${ay}px,0) scale(1)`,opacity:1},
+      {transform:`translate3d(${(ax+bx)/2}px,${(ay+by)/2-48}px,0) scale(1.4)`,opacity:1,offset:.55},
+      {transform:`translate3d(${bx}px,${by}px,0) scale(.7)`,opacity:.85}
+    ],{duration:T_FLY,easing:EASE,fill:'forwards'}).finished.then(()=>f);
+  }
+  const center=()=>({x:innerWidth/2,y:innerHeight/2});
+  async function open(s,btn){
+    if(busy||active)return; busy=true; active={s,btn};
+    const p=window.__starPos[s.id]||center();
+    const c=center(), col=TONE[s.tone]||TONE.blue;
+    fill(s); btn.classList.add('is-active');
+    [...host.children].forEach(b=>b!==btn&&b.classList.add('is-dim'));
+    veil.classList.add('on');
+    if(window.__engine){window.__engine.zoomIn();window.__engine.freeze(30);
+      window.__engine.setCore(TONE_RGB[s.tone]||TONE_RGB.blue);}
+    const f=await fly(p.x,p.y,c.x,c.y,col); f.remove();
+    card.classList.add('on');
+    card.querySelector('.card__in').scrollTop=0;
+    $('#c-close').focus({preventScroll:true}); busy=false;
+  }
+  async function close(){
+    if(busy||!active)return; busy=true;
+    const {s,btn}=active; card.classList.remove('on'); veil.classList.remove('on');
+    [...host.children].forEach(b=>b.classList.remove('is-dim'));
+    if(window.__engine){window.__engine.zoomOut();window.__engine.freeze(6,true);
+      window.__engine.setCore(null);}
+    const p=window.__starPos[s.id]||center(), c=center();
+    const f=await fly(c.x,c.y,p.x,p.y,TONE[s.tone]||TONE.blue); f.remove();
+    btn.classList.remove('is-active'); btn.focus({preventScroll:true});
+    active=null; busy=false;
+  }
+  
+  const closeBtn=$('#c-close');
+  closeBtn.addEventListener('pointerup',e=>{e.preventDefault();close()});
+  closeBtn.addEventListener('click',close);
+  
+  let vDown=null;
+  veil.addEventListener('pointerdown',e=>{vDown={x:e.clientX,y:e.clientY}});
+  veil.addEventListener('pointercancel',()=>vDown=null);
+  veil.addEventListener('pointerup',e=>{
+    if(vDown && Math.hypot(e.clientX-vDown.x,e.clientY-vDown.y)<8)close();
+    vDown=null;
+  });
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+
+</script>
+
+<script>
+
+(() => {
+  const M_CFG = { gap:[1.4,3.6], speed:[760,1250], life:[0.75,1.15], len:[140,280], max:3 };
+  const cv=document.getElementById('meteors'), c=cv.getContext('2d');
+  const view=document.getElementById('view-stars');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile=innerWidth<600;
+  if(reduced){ M_CFG.gap=[3.5,7]; M_CFG.speed=[420,650]; M_CFG.max=1; }
+  else if(mobile){ M_CFG.gap=[2.0,4.4]; M_CFG.max=2; }
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  let W=0,H=0,dpr=1,list=[],wait=rnd(...M_CFG.gap),last=performance.now();
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    c.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize(); addEventListener('resize',resize,{passive:true});
+  function spawn(){
+
+    const ang=rnd(2.36,2.86);
+    const sp=rnd(...M_CFG.speed), ln=rnd(...M_CFG.len);
+    const fromRight=Math.random()<.42;
+    list.push({
+      x: fromRight ? rnd(W*.55,W+120) : rnd(-60,W*.9),
+      y: fromRight ? rnd(-40,H*.40)  : rnd(-90,-10),
+      vx:Math.cos(ang)*sp, vy:Math.abs(Math.sin(ang))*sp,
+      sp, ang, len:ln, life:rnd(...M_CFG.life), t:0, hr:rnd(1.6,2.6),
+      gold:Math.random()<.18
+    });
+  }
+  function frame(now){
+    requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    if(!view.classList.contains('active')){
+      if(list.length){list=[];c.clearRect(0,0,W,H);wait=rnd(...M_CFG.gap);}
+      return;
+    }
+    wait-=dt;
+    if(wait<=0 && list.length<M_CFG.max){ spawn(); wait=rnd(...M_CFG.gap); }
+    c.clearRect(0,0,W,H);
+    for(let i=list.length-1;i>=0;i--){
+      const m=list[i]; m.t+=dt;
+      if(m.t>m.life){list.splice(i,1);continue;}
+      m.x+=m.vx*dt; m.y+=m.vy*dt;
+      const p=m.t/m.life;
+      const fade=Math.pow(Math.sin(Math.PI*p),.7);
+      const ux=m.vx/m.sp, uy=m.vy/m.sp;
+      const tx=m.x-ux*m.len, ty=m.y-uy*m.len;
+      const col=m.gold?[240,201,135]:[205,222,255];
+      const g=c.createLinearGradient(m.x,m.y,tx,ty);
+      g.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},${.95*fade})`);
+      g.addColorStop(.28,`rgba(${col[0]},${col[1]},${col[2]},${.32*fade})`);
+      g.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);
+      c.strokeStyle=g; c.lineWidth=m.gold?1.7:1.5; c.lineCap='round';
+      c.beginPath(); c.moveTo(m.x,m.y); c.lineTo(tx,ty); c.stroke();
+
+      const hg=c.createRadialGradient(m.x,m.y,0,m.x,m.y,10);
+      hg.addColorStop(0,`rgba(255,255,255,${.95*fade})`);
+      hg.addColorStop(.3,`rgba(${col[0]},${col[1]},${col[2]},${.55*fade})`);
+      hg.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);
+      c.fillStyle=hg; c.beginPath(); c.arc(m.x,m.y,10,0,7); c.fill();
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+
+(() => {
+  const $ = s => document.querySelector(s);
+  const wrap = $('#loom');
+  const sc = document.getElementById('view-woven');
+  const groups = groupBy(NODES, 'group');
+  const names = Object.keys(groups);
+  const search = $('#search'), chips = $('#chips'), count = $('#count');
+
+  
+  const arc = $('.archives');
+  for (let i = 0; i < 26; i++) {
+    const e = document.createElement('i');
+    e.style.left = (18 + Math.random() * 64) + '%';
+    e.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+    e.style.animationDelay = (Math.random() * 1.5) + 's';
+    e.style.animationDuration = (2 + Math.random() * 1.6) + 's';
+    arc.appendChild(e);
+  }
+
+  
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  names.forEach(name => {
+    const sec = document.createElement('section');
+    sec.className = 'group'; sec.dataset.group = name;
+    sec.innerHTML = `
+      <div class="group__head">
+        <span class="group__dot"></span>
+        <span class="group__name">${esc(name)}</span>
+        <span class="group__rule"></span>
+        <span class="group__num">${groups[name].length} 结</span>
+      </div>`;
+    groups[name].forEach(n => {
+      const a = document.createElement('article');
+      a.className = 'knot'; a.dataset.id = n.id; a.dataset.search =
+        (n.id + n.title + n.tag + n.quote + n.detail + n.group).toLowerCase();
+      a.innerHTML = `
+        <button class="knot__btn" aria-expanded="false">
+          <span class="knot__gem"></span>
+          <span class="knot__id">${n.id}</span>
+          <span class="knot__title">${esc(n.title)}</span>
+          <span class="knot__tag">${esc(n.tag)}</span>
+          <span class="knot__lv">${esc(n.level)}</span>
+          <span class="knot__arw">⌄</span>
+        </button>
+        <div class="knot__wrap"><div class="knot__clip"><div class="knot__body">
+          ${n.quote ? `<div class="knot__quote">「${esc(n.quote)}」</div>` : ''}
+          <div class="knot__detail">${esc(n.detail)}</div>
+          <div class="knot__meta">${n.id} · ${esc(n.group)} · 效力 ${esc(n.level)}</div>
+        </div></div></div>`;
+      a.querySelector('.knot__btn').addEventListener('click', () => {
+        const willOpen = !a.classList.contains('open');
+        a.classList.toggle('open', willOpen);
+        a.querySelector('.knot__btn').setAttribute('aria-expanded', String(willOpen));
+      });
+      sec.appendChild(a);
+    });
+    wrap.appendChild(sec);
+  });
+
+  
+  const all = document.createElement('button');
+  all.className = 'on'; all.dataset.g = '__all'; all.textContent = '全部';
+  chips.appendChild(all);
+  names.forEach(n => {
+    const b = document.createElement('button');
+    b.dataset.g = n; b.textContent = n.split(' · ')[0] + ' ' + n.split(' · ')[1];
+    chips.appendChild(b);
+  });
+  let curGroup = '__all';
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    curGroup = b.dataset.g;
+    [...chips.children].forEach(x => x.classList.toggle('on', x === b));
+    apply();
+  });
+  search.addEventListener('input', apply);
+
+  
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const sec of wrap.querySelectorAll('.group')) {
+      let vis = 0;
+      for (const k of sec.querySelectorAll('.knot')) {
+        const ok = (curGroup === '__all' || sec.dataset.group === curGroup) &&
+                   (!q || k.dataset.search.includes(q));
+        k.classList.toggle('hide', !ok);
+        if (!ok) k.classList.remove('open');
+        if (ok) vis++;
+      }
+      sec.style.display = vis ? '' : 'none';
+
+      if (curGroup !== '__all' || q) sec.classList.add('in');
+      shown += vis;
+    }
+    count.textContent = shown + ' / ' + NODES.length + ' 结';
+    $('.empty').style.display = shown ? 'none' : '';
+  }
+  apply();
+
+  
+  const draw = $('.thread__draw');
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const max = sc.scrollHeight - sc.clientHeight;
+      draw.style.setProperty('--p', max > 0 ? Math.min(1, sc.scrollTop / max).toFixed(4) : '1');
+      ticking = false;
+    });
+  }
+  sc.addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+    wrap.querySelectorAll('.group').forEach(g => io.observe(g));
+  } else {
+    wrap.querySelectorAll('.group').forEach(g => g.classList.add('in'));
+  }
+})();
+
+</script>
+
+<script>
+(() => {
+  const SIM = 20000;
+  const C = n => n <= 73 ? .006 : n >= 90 ? 1 : Math.min(1, .006 + .06 * (n - 73));
+  const W = n => n <= 62 ? .007 : n >= 80 ? 1 : n <= 73 ? .007 + .07 * (n - 62) : .777 + .035 * (n - 73);
+  const $ = s => document.querySelector(s);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function absorbChar(N) {
+    const out = new Float64Array(N + 1);
+    let d = new Float64Array(180); d[0] = 1;
+    for (let t = 1; t <= N; t++) {
+      const nd = new Float64Array(180);
+      for (let p = 0; p < 90; p++) for (let g = 0; g < 2; g++) {
+        const m = d[p * 2 + g]; if (!m) continue;
+        const q = C(p + 1), gold = m * q;
+        if (p + 1 < 90) nd[(p + 1) * 2 + g] += m - gold;
+        if (g === 1) out[t] += gold;
+        else { out[t] += gold * .55; nd[1] += gold * .45; }
+      }
+      d = nd;
+    }
+    return out;
+  }
+  function absorbWeapon(N) {
+    const out = new Float64Array(N + 1);
+    let d = new Float64Array(320); d[0] = 1;
+    for (let t = 1; t <= N; t++) {
+      const nd = new Float64Array(320);
+      for (let p = 0; p < 80; p++) for (let f = 0; f < 2; f++) for (let g = 0; g < 2; g++) {
+        const m = d[p * 4 + f * 2 + g]; if (!m) continue;
+        const q = W(p + 1), gold = m * q;
+        if (p + 1 < 80) nd[(p + 1) * 4 + f * 2 + g] += m - gold;
+        if (f === 1) out[t] += gold;
+        else if (g === 1) { out[t] += gold * .5; nd[2] += gold * .5; }
+        else { out[t] += gold * .375; nd[2] += gold * .375; nd[3] += gold * .25; }
+      }
+      d = nd;
+    }
+    return out;
+  }
+  function conv(a, b, N) {
+    const c = new Float64Array(N + 1);
+    for (let i = 0; i <= N; i++) {
+      if (!a[i]) continue;
+      for (let j = 0; i + j <= N; j++) if (b[j]) c[i + j] += a[i] * b[j];
+    }
+    return c;
+  }
+  function power(a, k, N) {
+    if (k === 0) { const e = new Float64Array(N + 1); e[0] = 1; return e; }
+    let r = a;
+    for (let i = 1; i < k; i++) r = conv(r, a, N);
+    return r;
+  }
+  function exact(N, gc, gw) {
+    if (gc === 0 && gw === 0) return 1;
+    const lim = Math.min(N, 2000);
+    let cc = power(absorbChar(lim), gc, lim);
+    let cw = power(absorbWeapon(lim), gw, lim);
+    let cum = new Float64Array(lim + 1), s = 0;
+    for (let t = 0; t <= lim; t++) { s += cw[t]; cum[t] = Math.min(1, s); }
+    let ok = 0;
+    for (let t = 0; t <= lim; t++) if (cc[t]) ok += cc[t] * cum[lim - t];
+    return clamp(ok, 0, 1);
+  }
+  function simulate(N, gc, gw) {
+    const map = new Map();
+    for (let k = 0; k < SIM; k++) {
+      let used = 0, cp = 0, cg = 0, gcGot = 0;
+      while (gcGot < gc && used < N) {
+        used++; cp++;
+        if (Math.random() < C(cp)) {
+          if (cg === 1 || Math.random() < .55) { gcGot++; cg = 0; } else cg = 1;
+          cp = 0;
+        }
+      }
+      let rem = N - used, wp = 0, wf = 0, wg = 0, gwGot = 0, wUsed = 0;
+      while (gwGot < gw && wUsed < rem) {
+        wUsed++; wp++;
+        if (Math.random() < W(wp)) {
+          if (wf === 1) { gwGot++; wf = 0; wg = 0; wp = 0; }
+          else if (wg === 1) {
+            if (Math.random() < .5) { gwGot++; wg = 0; } else wf = 1;
+            wp = 0;
+          } else {
+            const r = Math.random();
+            if (r < .375) { gwGot++; wp = 0; }
+            else if (r < .75) { wf = 1; wp = 0; }
+            else { wf = 1; wg = 1; wp = 0; }
+          }
+        }
+      }
+      const key = gcGot + ',' + gwGot;
+      map.set(key, (map.get(key) || 0) + 1);
+    }
+    return [...map.entries()].map(([k, v]) => {
+      const [c, w] = k.split(',').map(Number);
+      return { c, w, p: v / SIM };
+    }).sort((a, b) => b.p - a.p).slice(0, 4);
+  }
+  function label(c, w) {
+    if (c === 0 && w === 0) return '未出金或歪常驻';
+    const a = c ? c + ' 个 UP 五星' : '';
+    const b = w ? w + ' 把定轨武器' : '';
+    return a && b ? a + ' + ' + b : a || b;
+  }
+  function verdict(p) {
+    if (p >= .90) return ['稳 如 经 线', '这一程几乎注定如愿，剩下的只是走完它。'];
+    if (p >= .60) return ['大 有 可 为', '命运的经纬已经偏向你这一侧。'];
+    if (p >= .30) return ['尚 可 一 搏', '不算稳妥，但值得把原石交出去。'];
+    if (p >= .05) return ['听 天 由 命', '把结果交给星轨吧，别太当真。'];
+    return ['活 在 梦 里 型', '你的抽取目标只有在梦里才能实现，梦里什么都有。'];
+  }
+  function curve() {
+    const h = 168, Wd = 600, f = (fn, max) => {
+      let s = '';
+      for (let n = 1; n <= max; n++) {
+        const x = (n - 1) / (max - 1) * Wd;
+        const y = h - Math.sqrt(fn(n)) * (h - 8);
+        s += (n === 1 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      return s;
+    };
+    $('#g-path-c').setAttribute('d', f(C, 90));
+    $('#g-path-w').setAttribute('d', f(W, 80));
+  }
+  function countUp(el, target) {
+    const dur = 1150, st = performance.now();
+    const fmt = v => {
+      if (v <= 0) return '0';
+      if (v < .01) return '<0.01';
+      if (v < 1) return v.toFixed(2);
+      return v.toFixed(1);
+    };
+    function tick(now) {
+      const k = Math.min(1, (now - st) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.innerHTML = fmt(target * 100 * e) + '<small>%</small>';
+      if (k < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function render(N, gc, gw, prim, pulls) {
+    const p = exact(N, gc, gw);
+    const rows = simulate(N, gc, gw);
+    const [tag, desc] = verdict(p);
+    $('#g-verdict').innerHTML = '<b>' + tag + '</b> · ' + desc;
+    const bars = $('#g-bars'); bars.innerHTML = '';
+    rows.forEach((r, i) => {
+      const d = document.createElement('div'); d.className = 'g-row';
+      d.innerHTML = '<div class="g-row__label"><span class="g-row__dot"></span>' + label(r.c, r.w) + '</div>' +
+        '<div class="g-row__pct">' + (r.p * 100).toFixed(1) + '%</div>' +
+        '<div class="g-track"><div class="g-fill"></div></div>';
+      bars.appendChild(d);
+      requestAnimationFrame(() => setTimeout(() => {
+        d.querySelector('.g-fill').style.width = (r.p * 100).toFixed(2) + '%';
+      }, 120 + i * 110));
+    });
+    $('#g-summary').innerHTML =
+      '<span class="g-pill">可用 <b>' + N + '</b> 抽</span>' +
+      '<span class="g-pill">已有粉球 <b>' + pulls + '</b></span>' +
+      '<span class="g-pill">原石折合 <b>' + Math.floor(prim / 160) + '</b> 抽</span>' +
+      '<span class="g-pill">最坏需 <b>' + (gc * 180 + gw * 160) + '</b> 抽</span>';
+    const res = $('#g-result');
+    res.classList.remove('show');
+    void res.offsetWidth;
+    res.classList.add('show');
+    curve();
+    countUp($('#g-num'), p);
+    setTimeout(() => {
+      const v = $('#view-wish');
+      v.scrollTo({ top: Math.max(0, res.offsetTop - 74), behavior: 'smooth' });
+    }, 280);
+  }
+  $('#g-go').addEventListener('click', () => {
+    const num = id => clamp(Math.floor(Number($(id).value) || 0), 0, 5000);
+    const pulls = num('#g-pulls'), prim = clamp(Math.floor(Number($('#g-prim').value) || 0), 0, 1000000);
+    const gc = clamp(num('#g-char'), 0, 7), gw = clamp(num('#g-weap'), 0, 7);
+    const N = clamp(pulls + Math.floor(prim / 160), 0, 2000);
+    render(N, gc, gw, prim, pulls);
+  });
+  curve();
+})();
+</script>
+
+<script>
+(function(){
+  const nav=document.getElementById('nav'), views={stars:'view-stars',woven:'view-woven',wish:'view-wish'};
+  function go(k){
+    if(!views[k])k='stars';
+    for(const id of Object.values(views))document.getElementById(id).classList.toggle('active',id===views[k]);
+    [...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.go===k));
+    if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k);
+    if(k==='woven')document.getElementById('view-woven').dispatchEvent(new Event('scroll'));
+  }
+  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
+  addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  go(location.hash.slice(1)||'stars');
+})();
+</script>
+
+</body>
+</html>
