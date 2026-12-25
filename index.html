@@ -447,6 +447,106 @@ body{position:relative;background:#04060e}
   .g-curve{height:140px}
 }
 
+
+@media (hover:hover) and (pointer:fine){html,body,body *{cursor:url('zz.cur'),auto}}
+.topbar{gap:10px}
+.nav{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;max-width:62vw}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;white-space:nowrap;padding:7px 11px;font-size:11px;letter-spacing:.06em}
+@media(max-width:600px){.nav{max-width:64vw}.nav button{padding:6px 9px;font-size:10px}}
+
+.p-wrap,.t-wrap{max-width:920px;margin:0 auto;padding:0 clamp(16px,4vw,36px) 110px;position:relative}
+.p-tip{font-size:12px;line-height:1.9;color:var(--ink-faint);letter-spacing:.06em;
+  border:1px solid rgba(240,201,135,.16);border-radius:14px;padding:14px 18px;margin:0 0 26px;
+  background:rgba(16,22,44,.55)}
+.p-chips,.t-chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.p-chip{font-size:11px;letter-spacing:.1em;color:var(--ink-faint);cursor:inherit;
+  border:1px solid rgba(160,180,230,.18);border-radius:999px;padding:7px 15px;
+  background:rgba(10,15,32,.6);transition:all .35s var(--ease)}
+.p-chip.on{color:#231a0c;border-color:rgba(240,201,135,.7);background:var(--gold)}
+.p-line{position:relative;padding-left:34px}
+.p-line::before{content:"";position:absolute;left:9px;top:8px;bottom:0;width:1px;
+  background:linear-gradient(180deg,rgba(240,201,135,.6),rgba(240,201,135,.08))}
+.p-card{position:relative;margin:0 0 16px;border:1px solid rgba(240,201,135,.16);border-radius:16px;
+  background:linear-gradient(150deg,rgba(22,30,56,.86),rgba(10,15,32,.9));
+  box-shadow:0 16px 44px rgba(0,0,0,.32);overflow:hidden;
+  opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease-soft),transform .8s var(--ease)}
+.p-card.in{opacity:1;transform:none}
+.p-card::before{content:"";position:absolute;left:-34px;top:26px;width:15px;height:15px;border-radius:50%;
+  border:1px solid rgba(240,201,135,.6);background:#0a0f20;box-shadow:0 0 14px rgba(240,201,135,.35)}
+.p-card.hi::before{background:var(--gold)}
+.p-btn{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;
+  box-sizing:border-box;padding:18px 20px;background:none;border:0;text-align:left;
+  color:var(--ink);font-family:inherit;cursor:inherit}
+.p-id{font-size:11px;letter-spacing:.12em;color:var(--gold);min-width:38px}
+.p-title{font-size:15px;letter-spacing:.04em}
+.p-lv{font-size:10px;letter-spacing:.1em;color:var(--ink-faint);border:1px solid rgba(160,180,230,.18);
+  border-radius:999px;padding:5px 10px;white-space:nowrap}
+.p-arw{font-size:13px;color:var(--gold);transition:transform .4s var(--ease);display:inline-block;margin-left:8px}
+.p-card.open .p-arw{transform:rotate(180deg)}
+.p-clip{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.p-card.open .p-clip{grid-template-rows:1fr}
+.p-inner{overflow:hidden}
+.p-body{padding:0 20px 22px 72px;color:var(--ink-soft);font-size:13px;line-height:2}
+.p-body p{margin:0 0 12px}
+.p-body .p-k{color:var(--gold);font-size:11px;letter-spacing:.14em;display:block;margin:14px 0 5px}
+.p-body .p-v{color:var(--ink-faint);font-size:12px;line-height:1.95}
+.p-state{display:inline-block;margin-top:14px;font-size:10px;letter-spacing:.12em;
+  color:var(--gold);border:1px solid rgba(240,201,135,.3);border-radius:999px;padding:5px 12px}
+@media(max-width:600px){.p-line{padding-left:24px}.p-card::before{left:-24px;width:11px;height:11px}
+  .p-btn{padding:15px 14px;gap:9px}.p-title{font-size:13px}.p-body{padding:0 14px 20px 38px}}
+
+.t-block{position:relative;margin:0 0 20px;border:1px solid rgba(240,201,135,.16);border-radius:18px;
+  background:linear-gradient(150deg,rgba(22,30,56,.86),rgba(10,15,32,.9));
+  box-shadow:0 18px 52px rgba(0,0,0,.34);overflow:hidden;
+  opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-soft),transform .8s var(--ease)}
+.t-block.in{opacity:1;transform:none}
+.t-block::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,201,135,.6),transparent)}
+.t-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 0}
+.t-head h3{margin:0;font-size:15px;letter-spacing:.14em;color:var(--ink);font-weight:600}
+.t-date{font-size:10px;letter-spacing:.1em;color:var(--ink-faint)}
+.t-body{padding:14px 24px 24px}
+.t-body p{margin:0 0 10px;font-size:13px;line-height:1.95;color:var(--ink-soft)}
+.t-codes{display:flex;flex-direction:column;gap:9px;margin:16px 0}
+.t-code{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
+  border:1px solid rgba(160,180,230,.14);border-radius:11px;padding:11px 13px;
+  background:rgba(8,12,26,.6);transition:border-color .3s}
+.t-code:hover{border-color:rgba(240,201,135,.4)}
+.t-code b{font-size:13px;letter-spacing:.06em;color:var(--gold);font-weight:600;word-break:break-all}
+.t-code span{font-size:11px;color:var(--ink-faint);text-align:right;line-height:1.6}
+.t-copy{font-size:10px;letter-spacing:.08em;color:var(--ink-soft);cursor:inherit;
+  border:1px solid rgba(240,201,135,.3);border-radius:8px;padding:7px 10px;background:none;
+  font-family:inherit;white-space:nowrap;transition:all .3s var(--ease)}
+.t-copy:hover,.t-copy.done{color:#231a0c;background:var(--gold);border-color:var(--gold)}
+.t-expired{margin-top:12px;font-size:11px;color:var(--ink-faint);line-height:1.9;
+  border-top:1px dashed rgba(160,180,230,.14);padding-top:12px}
+.t-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.t-links a{font-size:11px;letter-spacing:.06em;color:var(--ink-faint);
+  border:1px solid rgba(160,180,230,.16);border-radius:999px;padding:7px 13px;text-decoration:none;
+  transition:all .3s var(--ease)}
+.t-links a:hover{color:var(--gold);border-color:rgba(240,201,135,.4)}
+.t-go{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;
+  box-sizing:border-box;padding:24px 26px;text-decoration:none;color:inherit;
+  transition:background .4s var(--ease)}
+.t-go:hover{background:rgba(240,201,135,.05)}
+.t-go__txt{display:flex;flex-direction:column;gap:8px}
+.t-go__txt b{font-size:16px;letter-spacing:.14em;color:var(--ink);font-weight:600}
+.t-go__txt span{font-size:12px;color:var(--ink-faint);line-height:1.8}
+.t-go__btn{flex:none;font-size:12px;letter-spacing:.14em;color:#231a0c;
+  background:linear-gradient(100deg,#c9a566,#f0c987 45%,#c9a566);
+  border-radius:10px;padding:12px 18px;box-shadow:0 6px 22px rgba(240,201,135,.2);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.t-go:hover .t-go__btn{transform:translateX(4px);box-shadow:0 8px 28px rgba(240,201,135,.34)}
+.t-note{text-align:center;font-size:11px;color:var(--ink-faint);letter-spacing:.08em;margin-top:26px;line-height:1.9}
+@media(max-width:600px){
+  .t-head{padding:17px 16px 0}.t-body{padding:12px 16px 20px}
+  .t-code{grid-template-columns:1fr auto;grid-template-areas:"code copy" "note note";gap:8px}
+  .t-code b{grid-area:code}.t-code span{grid-area:note;text-align:left}.t-copy{grid-area:copy}
+  .t-go{padding:20px 16px;gap:10px}.t-go__btn{padding:10px 12px;font-size:11px}
+}
+
+#view-prophecy,#view-tools{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body class="loom-body">
@@ -456,7 +556,9 @@ body{position:relative;background:#04060e}
   <nav class="nav" id="nav">
     <button data-go="stars" class="on">未织之星</button>
     <button data-go="woven">已成之纬</button>
+    <button data-go="prophecy">预言</button>
     <button data-go="wish">星轨推演</button>
+    <button data-go="tools">工具箱</button>
   </nav>
 </header>
 
@@ -521,6 +623,22 @@ body{position:relative;background:#04060e}
   </div>
 </section>
 
+
+<section class="view" id="view-prophecy">
+  <div class="p-wrap">
+    <div class="masthead">
+      <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+      <h1>预言</h1>
+      <p class="masthead__sub">还没织进去的，才叫预言。<br>以已实装文本为据，等版本来判卷。</p>
+      <div class="masthead__meta">9 条待验证推演 · 逐条标置信度与判据</div>
+    </div>
+    <div class="p-tip">以下均为推演，不是官方实锤。每条都附依据与判据，置信度由证据强度给出。</div>
+    <div class="p-chips" id="p-chips"></div>
+    <div class="p-line" id="p-line"></div>
+    <footer class="foot">星海经纬 · Stellar Loom<br><b>预言</b>不是命运，是给命运留的判据</footer>
+  </div>
+</section>
+
 <section class="view" id="view-wish">
   <div class="g-wrap">
     <div class="masthead">
@@ -574,6 +692,21 @@ body{position:relative;background:#04060e}
       <div class="g-note">按「先角色、后武器」顺序推演 · 精确概率由逐抽状态分布计算<br>结果分布为 2 万次模拟的近似值 · 保底与命定值从零计起</div>
     </div>
     <footer class="foot">星海经纬 · Stellar Loom<br><b>愿</b>你的星轨，落在想要的那颗星上</footer>
+  </div>
+</section>
+
+
+<section class="view" id="view-tools">
+  <div class="t-wrap">
+    <div class="masthead">
+      <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+      <h1>工具箱</h1>
+      <p class="masthead__sub">常用入口与兑换码，都放在这里。<br>不必别处翻找，顺手取用。</p>
+      <div class="masthead__meta">兑换码核实于 2026-12-25 · 官方入口直达</div>
+    </div>
+    <div id="t-blocks"></div>
+    <div class="t-note">提瓦特大地图由官方互动地图提供 · 兑换码以官方公告与游戏内实测为准</div>
+    <footer class="foot">星海经纬 · Stellar Loom<br><b>工具</b>不纺织命运，只省几步路</footer>
   </div>
 </section>
 
@@ -1583,7 +1716,7 @@ function groupBy(arr, key) {
 
 <script>
 (function(){
-  const nav=document.getElementById('nav'), views={stars:'view-stars',woven:'view-woven',wish:'view-wish'};
+  const nav=document.getElementById('nav'), views={stars:'view-stars',woven:'view-woven',prophecy:'view-prophecy',wish:'view-wish',tools:'view-tools'};
   function go(k){
     if(!views[k])k='stars';
     for(const id of Object.values(views))document.getElementById(id).classList.toggle('active',id===views[k]);
@@ -1594,6 +1727,152 @@ function groupBy(arr, key) {
   nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
   addEventListener('hashchange',()=>go(location.hash.slice(1)));
   go(location.hash.slice(1)||'stars');
+})();
+</script>
+
+
+<script>
+(() => {
+  const PROPHECIES = [
+    {id:'P01',lv:'高',title:'尾声·终竟的花海，才是下一站',
+     basis:'《足迹》章节表末两项「坎瑞亚之章 戴因斯雷布」→「终竟的花海 旅行者」；尾声「你的旅途已经告终，但你仍未越过最后的门扉……然后，就去纺织所有的命运吧」；戴因「向我证明你比我更适合拯救她」',
+     text:'七国走完不等于故事收尾。7.3 只是刚翻到倒数第二章，尚未实装的「尾声」会在终竟的花海兑现戴因守的那道门扉，以及「重新纺织所有的命运」。',
+     watch:'游戏内首次出现「尾声 / Epilogue」章节名，且舞台文本明确指向花海与门扉。'},
+    {id:'P02',lv:'高',title:'织机与深渊，本来就是同一件事的两面',
+     basis:'3.6 克洛达尔「那种力量就是…『深渊』吧？」「他将会成为…『命运的织机』」；4.7 卡利贝尔织机构成；6.4 艾莉丝「深渊的本质，是一切『不会发生的命运』的恨意」「它不求诞生，只想毁灭一切」；7.3 向导笔记「以『记忆』为质料，通过深渊力量来编织地脉」',
+     text:'官方无「织机就是深渊」的逐字句，但质料、驱动力、内核残识全是深渊。新世界不是「深渊被消灭」，而是深渊以世界形态降临；救赎与陷阱是同一件事的两面。天理把它列为最高优先级威胁，怕的是「唯一命运→文明衍化→拟合样本」这套生产线作废。',
+     watch:'尾声正面解释织机与深渊的同一性，或 6.4「不会发生的命运」被写进新世界地脉设定。'},
+    {id:'P03',lv:'中',title:'七卷经纬图逐块涌现，第一块是「不同命运下的坎瑞亚」',
+     basis:'纪念站「实际上一共完成了七卷被封印的『经纬图』」「涉及后面新篇章的底层设定」「只知道怎么开，不知道怎么停」；7.3「新世界的涌现还需要一点时间，它尚未完全来到现实」「等新世界准备就绪，我一定会第一时间来提瓦特接你的」',
+     text:'七卷更像一个新世界的七块拼图／七个国度，一次涌现、分篇章展开。血亲已预告重构地脉在新环境下演化、与记忆中的坎瑞亚会有不小差别——「和记忆不一样」是官方预埋的第一个不适感。',
+     watch:'游戏内首次出现「七卷」字样，或新世界第一个国度实装并明确与坎瑞亚不同。'},
+    {id:'P04',lv:'中',title:'反主身份翻牌，不会写成决裂',
+     basis:'《珍珠之歌》第一位王储「被欺骗，忘记了自己的高贵，以为自己是黑暗之国的王」；纪念站「你的血亲错记了『故乡』，竭尽全力去挽留」；7.0「如果他变了，那我就会重新爱上他，无论多少遍」；7.3「不会是什么替身之类的把戏吧」「你分不清自己是谁」',
+     text:'身份翻牌的功能不是识破替身、拔刀相向，而是把悬疑从「是不是他」升级为「他变成了什么、谁动的手、为什么」。官方先让玩家立下「重新爱上他」的誓，就不会在结局把它推翻。',
+     watch:'「熟悉感」第一次被游戏内文本正面解释的那一版，会同时定下反主身份与天理的秘密。'},
+    {id:'P05',lv:'中',title:'天理身上的秘密，是提瓦特被设计的理由',
+     basis:'7.3「我猜测，这个世界的创造者藏着某个秘密——我说的就是天理」「这个秘密和我们有关？」；维瑟弗尼尔「不要去追寻那个问题的答案…这会导致一个世界的毁灭」；天理「我只畏惧造物在毫不知情中押上一切，包括自身的性命」；飞船衣装文案「拥有『潜力』的世界。不然，毁灭很快就会再度追上」',
+     text:'最自洽的底层：诺迦法／天理本身来自一个已消亡的世界，靠文明衍化反哺自己；提瓦特是被选中的「有潜力」实验场，双子是被送出来找新家园的文明火种。所以「答案」动摇的不是反派颜面，而是世界的存在理由。',
+     watch:'「潜力」「已消亡的世界」「生者必灭的法则」被写进主线而非衣装文案。'},
+    {id:'P06',lv:'低',title:'「一个世界的毁灭」，落在某一卷或旧秩序，而非炸掉提瓦特',
+     basis:'维瑟弗尼尔「追寻它，只会招致一个世界的毁灭」；血亲「就让他尽情预言毁灭吧。我选择创造」；7.2 诺迦法文明重置与「原神」归档体系；4Gamer 访谈「长期且明确的计划」',
+     text:'维瑟弗尼尔第一次警告（坎瑞亚必将亡国）已应验，第二次不会白给。但官方已承诺保留文明并长线运营，所以毁灭更可能是某一卷被重新纺织的命运、或「唯一命运」那套规划世界的终结。',
+     watch:'出现明确「某一卷消失 / 旧秩序破产」的主线事件，而非提瓦特地图毁灭。'},
+    {id:'P07',lv:'中',title:'对等，而非弑神',
+     basis:'5.7 血亲「为了得到与天理对等进行对话的资格，我需要『一整个世界』」；7.3「比起成为那样的『掌控者』，我更希望自己能够成为『引导者』」「直到最后…当我面对『天理』时，这个世界也能够自己选择站在我的身边」；天理「已经来不及完全扼杀」「我还来得及重新调整天空岛」',
+     text:'7.3 没解决任何一方的理念，只是停战。新世界被养成能与天理对等、并自愿站队的底牌；序章 PV「你将登上『神』之座」若兑现，含义是替世界取得不再被规划的资格，不是接管。',
+     watch:'出现天理与新世界「对等对话 / 共同应对」的正式场面。'},
+    {id:'P08',lv:'高',title:'最后一幕是「回家」，而且不会近期兑现',
+     basis:'7.3「等我们下一次的旅行结束，等我追寻到了想要的答案之后…或许我们真的可以把提瓦特作为新的『家园』，结束那无尽的星间旅行」「『爱上这个世界』也是旅行的意义之一」；旅行者答「目前为止，我非常赞同这个选择」；《空中荧火》收尾「不要问世间的门扉为谁而闭。因为它终将为你而开」',
+     text:'双子线从「故乡覆灭→找新家园→想找一片因提瓦特花海→追寻答案」的完整闭环，也与开场「想走被拦」构成正反打：能走了却选择留下。血亲明说要等下一次旅行结束、追寻到答案之后，所以这句是终幕。',
+     watch:'主线最终章出现「家园 / 结束星间旅行」的明确落点，而非仅 PV 文案。'},
+    {id:'P09',lv:'中',title:'派蒙第二层身份、阿斯莫代的效忠账，与答案同波结清',
+     basis:'纪念站派蒙篇「中间的圆点代表眼睛，带有一些观测者的意思」「奥丁结(Valknut)…北欧神话中的九世界互具，其实是个很背脊发凉的事情」；5.7 阿斯莫代「你比天理更像我该效忠的主人」、切断天空岛联系、窃取空间权能；7.3 借伊斯塔露时间权能注入历史',
+     text:'派蒙 7.0 已实锤是丑角用坎瑞亚技术从天空岛「拉下来」的造物，没解的只是本质与理之冠的关系。观测者／九世界互具这套创作层符号，大概率随「天理身上的秘密」一起翻牌；阿斯莫代三笔账同期付。',
+     watch:'派蒙胸口符号、观测者、理之冠首次进入游戏内主线文本。'}
+  ];
+  const TOOL_BLOCKS = [
+    {type:'notice', title:'最近兑换码 · 公告', date:'核实于 2026-12-25',
+     lines:[
+       '国服目前能直接输的通用码只剩 yuanshen；7.3 前瞻三组中文码已于 12/07 12:00 失效，还在转的清单别再试。',
+       '国际服先兑 PJ2KEBRAYSRM（12/29 前失效）；下一波是 7.4 前瞻特别节目，预计 2027/01/15 20:00 放出三组共 300 原石，通常只活三天。'
+     ],
+     codes:[
+       {code:'yuanshen', reward:'原石×50 + 大英雄的经验×3', note:'国服 · 每号 1 次 · AR10 起'},
+       {code:'PJ2KEBRAYSRM', reward:'原石×60 + 冒险家的经验×5', note:'国际服 · 12/29 前优先兑'},
+       {code:'TsaritsasCallToArms', reward:'原石×40 + 摩拉×20000', note:'国际服 · 至 2027/01/15 23:59'},
+       {code:'BDDXLL2RKD9S', reward:'原石×60 + 冒险家的经验×5', note:'国际服 · 官方未公布截止'},
+       {code:'GENSHINGIFT', reward:'原石×50 + 大英雄的经验×3', note:'国际服 · 长期码，偶尔暂停'}
+     ],
+     expired:'已过期：她所眷爱的世界 / 冰之女皇安娜丝塔夏 / 冬宫侍影达妮卡（国服）、THEWORLDSHELOVES / CRYOARCHONAFS / THEHEADMAID（国际服），均于 2026/12/07 12:00 失效。国服与国际服互不通用，区分大小写，一码一次。',
+     links:[
+       {label:'官方兑换页', url:'https://genshin.hoyoverse.com/gift'},
+       {label:'7.3 前瞻回顾长图', url:'https://ys.mihoyo.com/main/news/detail/167648'}
+     ]},
+    {type:'link', title:'提瓦特大地图', desc:'官方互动地图 · 神瞳、宝箱、资源与标记，新标签页打开',
+     url:'https://act.mihoyo.com/ys/app/interactive-map/', btn:'前 往 地 图'}
+  ];
+
+  const $ = s => document.querySelector(s);
+  const PO = {高:'① 强推论 / 官方方向', 中:'② 有据推演', 低:'③ 待观察'};
+  let pFilter = '全部';
+  function renderProphecy(){
+    const chips = $('#p-chips'); chips.innerHTML = '';
+    ['全部','高','中','低'].forEach((k,i)=>{
+      const b=document.createElement('button'); b.className='p-chip'+(k===pFilter?' on':'');
+      b.textContent=k==='全部'?'全部':k+' 置信'; b.dataset.k=k;
+      b.addEventListener('click',()=>{pFilter=k;renderProphecy()});
+      chips.appendChild(b);
+    });
+    const line = $('#p-line'); line.innerHTML = '';
+    PROPHECIES.filter(p=>pFilter==='全部'||p.lv===pFilter).forEach((p,i)=>{
+      const a=document.createElement('article');
+      a.className='p-card'+(p.lv==='高'?' hi':'');
+      a.innerHTML='<button class="p-btn" aria-expanded="false">'+
+        '<span class="p-id">'+p.id+'</span>'+
+        '<span class="p-title">'+p.title+'</span>'+
+        '<span class="p-lv">'+PO[p.lv]+' <span class="p-arw">⌄</span></span></button>'+
+        '<div class="p-clip"><div class="p-inner"><div class="p-body">'+
+        '<p>'+p.text+'</p>'+
+        '<span class="p-k">依 据</span><div class="p-v">'+p.basis+'</div>'+
+        '<span class="p-k">判 据 · 等版本判卷</span><div class="p-v">'+p.watch+'</div>'+
+        '<span class="p-state">待 验 证</span>'+
+        '</div></div></div>';
+      line.appendChild(a);
+      a.querySelector('.p-btn').addEventListener('click',()=>{
+        const op=!a.classList.contains('open');
+        a.classList.toggle('open',op); a.querySelector('.p-btn').setAttribute('aria-expanded',String(op));
+      });
+      setTimeout(()=>a.classList.add('in'),80+i*90);
+    });
+  }
+  function copyText(t,btn){
+    const done=()=>{const o=btn.textContent;btn.textContent='已复制';btn.classList.add('done');
+      setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1300)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done).catch(()=>fallback());
+    }else fallback();
+    function fallback(){
+      const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';
+      document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){}
+      x.remove();
+    }
+  }
+  function renderTools(){
+    const host=$('#t-blocks'); host.innerHTML='';
+    TOOL_BLOCKS.forEach((b,i)=>{
+      const d=document.createElement('div'); d.className='t-block';
+      if(b.type==='notice'){
+        let h='<div class="t-head"><h3>'+b.title+'</h3><span class="t-date">'+b.date+'</span></div><div class="t-body">';
+        (b.lines||[]).forEach(x=>h+='<p>'+x+'</p>');
+        h+='<div class="t-codes">';
+        (b.codes||[]).forEach((c,j)=>{
+          h+='<div class="t-code"><b>'+c.code+'</b><span>'+c.reward+'<br>'+c.note+'</span>'+
+             '<button class="t-copy" data-c="'+j+'">复 制</button></div>';
+        });
+        h+='</div>';
+        if(b.expired)h+='<div class="t-expired">'+b.expired+'</div>';
+        if(b.links&&b.links.length){
+          h+='<div class="t-links">';
+          b.links.forEach(l=>h+='<a href="'+l.url+'" target="_blank" rel="noopener noreferrer">'+l.label+' ↗</a>');
+          h+='</div>';
+        }
+        h+='</div>'; d.innerHTML=h;
+        d.querySelectorAll('.t-copy').forEach(btn=>{
+          btn.addEventListener('click',()=>copyText(b.codes[+btn.dataset.c].code,btn));
+        });
+      }else if(b.type==='link'){
+        d.innerHTML='<a class="t-go" href="'+b.url+'" target="_blank" rel="noopener noreferrer">'+
+          '<span class="t-go__txt"><b>'+b.title+'</b><span>'+b.desc+'</span></span>'+
+          '<span class="t-go__btn">'+b.btn+' ↗</span></a>';
+      }else if(b.type==='custom'){
+        d.innerHTML=b.html;
+      }
+      host.appendChild(d);
+      setTimeout(()=>d.classList.add('in'),90+i*130);
+    });
+  }
+  renderProphecy(); renderTools();
 })();
 </script>
 
