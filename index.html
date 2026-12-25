@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>星海经纬 · Stellar Loom</title>
-<meta name="description" content="果壳里的提瓦特 · 旅人篇伏笔图鉴">
+<meta name="description" content="星海经纬">
 
 <style>
 
@@ -84,14 +84,6 @@ body.sky-page .hint{bottom:96px}
     linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,#04060d 100%);
 }
 #dust{position:absolute;inset:0;width:100%;height:100%;display:block}
-
-.weave{position:absolute;left:50%;top:50%;width:min(150vw,1200px);aspect-ratio:1;
-  transform:translate(-50%,-50%);opacity:.5;pointer-events:none;
-  animation:spin 180s linear infinite;transform-origin:50% 50%}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.weave svg{width:100%;height:100%;display:block}
-.weave ellipse,.weave circle,.weave line{fill:none;stroke:rgba(150,175,255,.10);stroke-width:1}
-.weave .gold{stroke:rgba(240,201,135,.18)}
 
 #stars{position:absolute;inset:0;z-index:2}
 .star{
@@ -335,7 +327,7 @@ body{position:relative;background:#04060e}
   radial-gradient(60% 55% at 90% 12%,rgba(34,80,138,.18),transparent 72%),
   linear-gradient(180deg,#04060e,#080d1c 55%,#03050c);
   z-index:0}
-#view-stars .weave,#dust{display:none}   
+#dust{display:none}   
 
 .star{width:46px;height:46px;margin:-23px 0 0 -23px;
   background:none;box-shadow:none;transform:translate3d(var(--px),var(--py),0);
@@ -572,10 +564,10 @@ body{position:relative;background:#04060e}
     <div id="stars"></div>
   </div>
   <div class="masthead">
-    <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+    <div class="masthead__kicker">星海经纬</div>
     <h1>未织之星</h1>
     <p class="masthead__sub">尚未发生的命运，与被丢弃的可能性。<br>点一颗星，让它落到你眼前。</p>
-    <div class="masthead__meta">20 颗未择之星 · 逐字核验于 7.3 之后</div>
+    <div class="masthead__meta">20 颗未择之星 </div>
   </div>
   <div class="hint">✦ 点 一 颗 未 择 之 星 ✦</div>
   <div class="drag-tip">拖 动 可 转 动 星 海</div>
@@ -605,7 +597,7 @@ body{position:relative;background:#04060e}
     <div class="thread" aria-hidden="true"><div class="thread__draw"></div></div>
     <div class="wrap">
       <div class="masthead">
-        <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+        <div class="masthead__kicker">星海经纬</div>
         <h1>已成之纬</h1>
         <p class="masthead__sub">已经落定的，不再飘在天上。<br>它们被织进这条经线，成一个个线结。</p>
         <div class="masthead__meta">46 结 · 七链分组 · 逐条标出处与效力</div>
@@ -627,7 +619,7 @@ body{position:relative;background:#04060e}
 <section class="view" id="view-prophecy">
   <div class="p-wrap">
     <div class="masthead">
-      <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+      <div class="masthead__kicker">星海经纬</div>
       <h1>预言</h1>
       <p class="masthead__sub">还没织进去的，才叫预言。<br>以已实装文本为据，等版本来判卷。</p>
       <div class="masthead__meta">9 条待验证推演 · 逐条标置信度与判据</div>
@@ -642,7 +634,7 @@ body{position:relative;background:#04060e}
 <section class="view" id="view-wish">
   <div class="g-wrap">
     <div class="masthead">
-      <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+      <div class="masthead__kicker">星海经纬</div>
       <h1>星轨推演</h1>
       <p class="masthead__sub">把原石与抽数，交给命运的织机。<br>先角色后武器，算一算这一程能不能如愿。</p>
       <div class="masthead__meta">160 原石 = 1 抽 · 角色 90 封顶 · 武器 80 封顶</div>
@@ -652,22 +644,22 @@ body{position:relative;background:#04060e}
       <div class="g-grid">
         <div class="g-field">
           <label for="g-pulls">已有抽数（纠缠之缘）</label>
-          <input class="g-input" id="g-pulls" type="number" min="0" max="5000" step="1" value="0" inputmode="numeric">
+          <input class="g-input" id="g-pulls" type="number" min="0" max="4000" step="1" value="0" inputmode="numeric">
         </div>
         <div class="g-field">
           <label for="g-prim">已有原石</label>
-          <input class="g-input" id="g-prim" type="number" min="0" max="1000000" step="160" value="0" inputmode="numeric">
+          <input class="g-input" id="g-prim" type="number" min="0" max="640000" step="160" value="0" inputmode="numeric">
         </div>
       </div>
       <div class="g-sec">抽 取 目 标</div>
       <div class="g-grid">
         <div class="g-field">
-          <label for="g-char">想要几个 UP 五星角色</label>
-          <input class="g-input" id="g-char" type="number" min="0" max="7" step="1" value="1" inputmode="numeric">
+          <label for="g-char">想要几个 UP 五星角色（最多 12）</label>
+          <input class="g-input" id="g-char" type="number" min="0" max="12" step="1" value="1" inputmode="numeric">
         </div>
         <div class="g-field">
-          <label for="g-weap">想要几把定轨五星武器</label>
-          <input class="g-input" id="g-weap" type="number" min="0" max="7" step="1" value="0" inputmode="numeric">
+          <label for="g-weap">想要几把定轨五星武器（最多 10）</label>
+          <input class="g-input" id="g-weap" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
         </div>
       </div>
       <button class="g-btn" id="g-go">计 算 概 率</button>
@@ -689,7 +681,7 @@ body{position:relative;background:#04060e}
         <path id="g-path-w" stroke="#f0c987" stroke-width="2.4"></path>
       </svg>
       <div class="g-legend"><span><i style="background:#8aa4ff"></i>角色池 90 抽</span><span><i style="background:#f0c987"></i>武器池 80 抽</span></div>
-      <div class="g-note">按「先角色、后武器」顺序推演 · 精确概率由逐抽状态分布计算<br>结果分布为 2 万次模拟的近似值 · 保底与命定值从零计起</div>
+      <div class="g-note">按「先角色、后武器」顺序推演 · 精确概率由逐抽状态分布计算<br>结果分布为多次模拟的近似值 · 保底与命定值从零计起</div>
     </div>
     <footer class="foot">星海经纬 · Stellar Loom<br><b>愿</b>你的星轨，落在想要的那颗星上</footer>
   </div>
@@ -699,7 +691,7 @@ body{position:relative;background:#04060e}
 <section class="view" id="view-tools">
   <div class="t-wrap">
     <div class="masthead">
-      <div class="masthead__kicker">果壳里的提瓦特 · 旅人篇伏笔图鉴</div>
+      <div class="masthead__kicker">星海经纬</div>
       <h1>工具箱</h1>
       <p class="masthead__sub">常用入口与兑换码，都放在这里。<br>不必别处翻找，顺手取用。</p>
       <div class="masthead__meta">兑换码核实于 2026-12-25 · 官方入口直达</div>
@@ -994,7 +986,7 @@ function groupBy(arr, key) {
 
   
   const STRIDE=9, F=4;
-  let W=0,H=0,aspect=1, mainPts=[], starBuf=null, dustBuf=null, lineBuf=null, lineN=0;
+  let W=0,H=0,aspect=1, mainPts=[], starBuf=null, dustBuf=null;
   function buf(arr){ const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW); return b; }
   function buildMain(){
@@ -1021,27 +1013,6 @@ function groupBy(arr, key) {
     }
     dustBuf=buf(arr); window.__dustN=CFG.dustN;
   }
-  function buildLines(){
-    const arr=[], R=15, seg=48, gold=[.94,.79,.53], blue=[.55,.65,1];
-    const put=(x,y,z,c)=>arr.push(x,y,z,c[0],c[1],c[2],0,0,0);
-    for(let li=0;li<5;li++){
-      const lat=(-60+li*30)*Math.PI/180, rr=R*Math.cos(lat), yy=R*Math.sin(lat);
-      const c=(li===2)?gold:blue;
-      for(let i=0;i<seg;i++){
-        const a=i/seg*6.283, b=(i+1)/seg*6.283;
-        put(Math.cos(a)*rr,yy,Math.sin(a)*rr,c); put(Math.cos(b)*rr,yy,Math.sin(b)*rr,c);
-      }
-    }
-    for(let j=0;j<8;j++){
-      const lon=j/8*6.283, c=(j%2===0)?gold:blue;
-      for(let i=0;i<seg;i++){
-        const t=i/seg*Math.PI, u=(i+1)/seg*Math.PI;
-        const P=(v)=>[R*Math.sin(v)*Math.cos(lon), R*Math.cos(v), R*Math.sin(v)*Math.sin(lon)];
-        const a=P(t), b=P(u); put(a[0],a[1],a[2],c); put(b[0],b[1],b[2],c);
-      }
-    }
-    lineN=arr.length/STRIDE; lineBuf=buf(arr);
-  }
   function resize(){
     const d=Math.min(devicePixelRatio||1,CFG.dpr);
     W=cv.clientWidth; H=cv.clientHeight; aspect=W/H;
@@ -1049,7 +1020,7 @@ function groupBy(arr, key) {
     gl.viewport(0,0,cv.width,cv.height);
     buildMain();
   }
-  buildDust(); buildLines(); resize();
+  buildDust(); resize();
   addEventListener('resize',resize,{passive:true});
 
   
@@ -1161,7 +1132,6 @@ function groupBy(arr, key) {
     gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
 
     gl.uniform1f(U.rotY,fullY); gl.uniform1f(U.rotX,fullX);
-    gl.uniform1f(U.mode,1); bind(lineBuf); gl.drawArrays(gl.LINES,0,lineN);
 
     gl.uniform1f(U.mode,0);
     bind(dustBuf); gl.drawArrays(gl.POINTS,0,CFG.dustN);
@@ -1531,7 +1501,8 @@ function groupBy(arr, key) {
 
 <script>
 (() => {
-  const SIM = 20000;
+  const CAP_CHAR = 12, CAP_WEAP = 10, CAP_PULL = 4000;
+  const simCount = N => N > 2000 ? 6000 : N > 1000 ? 12000 : 20000;
   const C = n => n <= 73 ? .006 : n >= 90 ? 1 : Math.min(1, .006 + .06 * (n - 73));
   const W = n => n <= 62 ? .007 : n >= 80 ? 1 : n <= 73 ? .007 + .07 * (n - 62) : .777 + .035 * (n - 73);
   const $ = s => document.querySelector(s);
@@ -1572,9 +1543,14 @@ function groupBy(arr, key) {
   }
   function conv(a, b, N) {
     const c = new Float64Array(N + 1);
-    for (let i = 0; i <= N; i++) {
-      if (!a[i]) continue;
-      for (let j = 0; i + j <= N; j++) if (b[j]) c[i + j] += a[i] * b[j];
+    let aMax = 0, bMax = 0;
+    for (let i = N; i >= 0; i--) if (a[i]) { aMax = i; break; }
+    for (let j = N; j >= 0; j--) if (b[j]) { bMax = j; break; }
+    const iEnd = Math.min(N, aMax);
+    for (let i = 0; i <= iEnd; i++) {
+      const ai = a[i]; if (!ai) continue;
+      const jEnd = Math.min(bMax, N - i);
+      for (let j = 0; j <= jEnd; j++) { const bj = b[j]; if (bj) c[i + j] += ai * bj; }
     }
     return c;
   }
@@ -1586,7 +1562,7 @@ function groupBy(arr, key) {
   }
   function exact(N, gc, gw) {
     if (gc === 0 && gw === 0) return 1;
-    const lim = Math.min(N, 2000);
+    const lim = Math.min(N, CAP_PULL);
     let cc = power(absorbChar(lim), gc, lim);
     let cw = power(absorbWeapon(lim), gw, lim);
     let cum = new Float64Array(lim + 1), s = 0;
@@ -1596,8 +1572,8 @@ function groupBy(arr, key) {
     return clamp(ok, 0, 1);
   }
   function simulate(N, gc, gw) {
-    const map = new Map();
-    for (let k = 0; k < SIM; k++) {
+    const K = simCount(N), map = new Map();
+    for (let k = 0; k < K; k++) {
       let used = 0, cp = 0, cg = 0, gcGot = 0;
       while (gcGot < gc && used < N) {
         used++; cp++;
@@ -1627,7 +1603,7 @@ function groupBy(arr, key) {
     }
     return [...map.entries()].map(([k, v]) => {
       const [c, w] = k.split(',').map(Number);
-      return { c, w, p: v / SIM };
+      return { c, w, p: v / K };
     }).sort((a, b) => b.p - a.p).slice(0, 4);
   }
   function label(c, w) {
@@ -1673,20 +1649,23 @@ function groupBy(arr, key) {
   }
   function render(N, gc, gw, prim, pulls) {
     const p = exact(N, gc, gw);
-    const rows = simulate(N, gc, gw);
     const [tag, desc] = verdict(p);
     $('#g-verdict').innerHTML = '<b>' + tag + '</b> · ' + desc;
     const bars = $('#g-bars'); bars.innerHTML = '';
-    rows.forEach((r, i) => {
-      const d = document.createElement('div'); d.className = 'g-row';
-      d.innerHTML = '<div class="g-row__label"><span class="g-row__dot"></span>' + label(r.c, r.w) + '</div>' +
-        '<div class="g-row__pct">' + (r.p * 100).toFixed(1) + '%</div>' +
-        '<div class="g-track"><div class="g-fill"></div></div>';
-      bars.appendChild(d);
-      requestAnimationFrame(() => setTimeout(() => {
-        d.querySelector('.g-fill').style.width = (r.p * 100).toFixed(2) + '%';
-      }, 120 + i * 110));
-    });
+    setTimeout(() => {
+      const rows = simulate(N, gc, gw);
+      bars.innerHTML = '';
+      rows.forEach((r, i) => {
+        const d = document.createElement('div'); d.className = 'g-row';
+        d.innerHTML = '<div class="g-row__label"><span class="g-row__dot"></span>' + label(r.c, r.w) + '</div>' +
+          '<div class="g-row__pct">' + (r.p * 100).toFixed(1) + '%</div>' +
+          '<div class="g-track"><div class="g-fill"></div></div>';
+        bars.appendChild(d);
+        requestAnimationFrame(() => setTimeout(() => {
+          d.querySelector('.g-fill').style.width = (r.p * 100).toFixed(2) + '%';
+        }, 120 + i * 110));
+      });
+    }, 160);
     $('#g-summary').innerHTML =
       '<span class="g-pill">可用 <b>' + N + '</b> 抽</span>' +
       '<span class="g-pill">已有粉球 <b>' + pulls + '</b></span>' +
@@ -1703,11 +1682,17 @@ function groupBy(arr, key) {
       v.scrollTo({ top: Math.max(0, res.offsetTop - 74), behavior: 'smooth' });
     }, 280);
   }
+  const LIMITS = [['#g-pulls', 0, 4000], ['#g-prim', 0, 640000],
+                  ['#g-char', 0, CAP_CHAR], ['#g-weap', 0, CAP_WEAP]];
+  function norm(id, lo, hi) {
+    const el = $(id), v = clamp(Math.floor(Number(el.value) || 0), lo, hi);
+    if (String(v) !== String(el.value)) el.value = v;
+    return v;
+  }
+  LIMITS.forEach(([id, lo, hi]) => $(id).addEventListener('change', () => norm(id, lo, hi)));
   $('#g-go').addEventListener('click', () => {
-    const num = id => clamp(Math.floor(Number($(id).value) || 0), 0, 5000);
-    const pulls = num('#g-pulls'), prim = clamp(Math.floor(Number($('#g-prim').value) || 0), 0, 1000000);
-    const gc = clamp(num('#g-char'), 0, 7), gw = clamp(num('#g-weap'), 0, 7);
-    const N = clamp(pulls + Math.floor(prim / 160), 0, 2000);
+    const [pulls, prim, gc, gw] = LIMITS.map(([id, lo, hi]) => norm(id, lo, hi));
+    const N = clamp(pulls + Math.floor(prim / 160), 0, CAP_PULL);
     render(N, gc, gw, prim, pulls);
   });
   curve();
@@ -1790,7 +1775,11 @@ function groupBy(arr, key) {
        {label:'7.3 前瞻回顾长图', url:'https://ys.mihoyo.com/main/news/detail/167648'}
      ]},
     {type:'link', title:'提瓦特大地图', desc:'官方互动地图 · 神瞳、宝箱、资源与标记，新标签页打开',
-     url:'https://act.mihoyo.com/ys/app/interactive-map/', btn:'前 往 地 图'}
+     url:'https://act.mihoyo.com/ys/app/interactive-map/', btn:'前 往 地 图'},
+    {type:'link', title:'原神官方社区', desc:'米游社',
+     url:'https://www.miyoushe.com/ys/', btn:'前 往'},
+    {type:'link', title:'原神官网', desc:'官网下载',
+     url:'https://www.yuanshen.com/', btn:'前往'}
   ];
 
   const $ = s => document.querySelector(s);
