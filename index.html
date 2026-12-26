@@ -644,18 +644,18 @@ body{position:relative;background:#04060e}
       <div class="g-grid">
         <div class="g-field">
           <label for="g-pulls">已有抽数（纠缠之缘）</label>
-          <input class="g-input" id="g-pulls" type="number" min="0" max="4000" step="1" value="0" inputmode="numeric">
+          <input class="g-input" id="g-pulls" type="number" min="0" max="4500" step="1" value="0" inputmode="numeric">
         </div>
         <div class="g-field">
           <label for="g-prim">已有原石</label>
-          <input class="g-input" id="g-prim" type="number" min="0" max="640000" step="160" value="0" inputmode="numeric">
+          <input class="g-input" id="g-prim" type="number" min="0" max="720000" step="160" value="0" inputmode="numeric">
         </div>
       </div>
       <div class="g-sec">抽 取 目 标</div>
       <div class="g-grid">
         <div class="g-field">
-          <label for="g-char">想要几个 UP 五星角色（最多 12）</label>
-          <input class="g-input" id="g-char" type="number" min="0" max="12" step="1" value="1" inputmode="numeric">
+          <label for="g-char">想要几个 UP 五星角色（最多 14）</label>
+          <input class="g-input" id="g-char" type="number" min="0" max="14" step="1" value="1" inputmode="numeric">
         </div>
         <div class="g-field">
           <label for="g-weap">想要几把定轨五星武器（最多 10）</label>
@@ -1501,7 +1501,7 @@ function groupBy(arr, key) {
 
 <script>
 (() => {
-  const CAP_CHAR = 12, CAP_WEAP = 10, CAP_PULL = 4000;
+  const CAP_CHAR = 14, CAP_WEAP = 10, CAP_PULL = 4500;
   const simCount = N => N > 2000 ? 6000 : N > 1000 ? 12000 : 20000;
   const C = n => n <= 73 ? .006 : n >= 90 ? 1 : Math.min(1, .006 + .06 * (n - 73));
   const W = n => n <= 62 ? .007 : n >= 80 ? 1 : n <= 73 ? .007 + .07 * (n - 62) : .777 + .035 * (n - 73);
@@ -1682,7 +1682,7 @@ function groupBy(arr, key) {
       v.scrollTo({ top: Math.max(0, res.offsetTop - 74), behavior: 'smooth' });
     }, 280);
   }
-  const LIMITS = [['#g-pulls', 0, 4000], ['#g-prim', 0, 640000],
+  const LIMITS = [['#g-pulls', 0, 4500], ['#g-prim', 0, 720000],
                   ['#g-char', 0, CAP_CHAR], ['#g-weap', 0, CAP_WEAP]];
   function norm(id, lo, hi) {
     const el = $(id), v = clamp(Math.floor(Number(el.value) || 0), lo, hi);
